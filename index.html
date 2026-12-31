@@ -121,6 +121,44 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(140, 138, 132, 0.45);
     }
+
+    /* Collapsible chat panel states (mobile bottom sheet & desktop right rail) */
+    #chat-panel[data-collapsed="true"] #chat-body {
+      display: none;
+    }
+
+    #chat-panel[data-collapsed="true"] {
+      height: auto !important;
+    }
+
+    #chat-panel[data-collapsed="true"] #chat-header {
+      border-bottom: none;
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 1024px) {
+      #chat-panel[data-collapsed="true"] {
+        height: 100% !important;
+        width: 48px !important;
+      }
+
+      #chat-panel[data-collapsed="true"] #chat-header {
+        height: 100%;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 14px 0;
+        gap: 16px;
+        border-bottom: none;
+      }
+
+      #chat-panel[data-collapsed="true"] .collapse-hide-desktop {
+        display: none !important;
+      }
+
+      #chat-panel[data-collapsed="true"] #collapsed-rail-label {
+        display: flex;
+      }
+    }
   </style>
 </head>
 <body class="h-dvh overflow-hidden bg-[#111110] text-[#ebeae6] font-sans antialiased selection:bg-[#e07a5f]/25 selection:text-[#f4a28c]">
@@ -370,25 +408,26 @@
 
     </div>
 
-    <!-- RIGHT: ALWAYS-VISIBLE AI AGENT CHAT SIDE PANEL -->
+    <!-- RIGHT: COLLAPSIBLE AI AGENT CHAT SIDE PANEL -->
     <aside
       id="chat-panel"
-      class="shrink-0 w-full lg:w-[390px] xl:w-[420px] h-[52dvh] lg:h-full min-h-0 bg-[#0b0b0c] text-zinc-200 border-t lg:border-t-0 lg:border-l border-[#22211f] flex flex-col"
+      data-collapsed="false"
+      class="shrink-0 w-full lg:w-[390px] xl:w-[420px] h-[52dvh] lg:h-full min-h-0 bg-[#0b0b0c] text-zinc-200 border-t lg:border-t-0 lg:border-l border-[#22211f] flex flex-col transition-[width] duration-200"
       aria-label="AI Website Builder Chat"
     >
       <!-- Chat Header -->
-      <div class="shrink-0 h-12 px-4 border-b border-[#1e1d1b] bg-[#0e0e10] flex items-center justify-between gap-2">
+      <div id="chat-header" class="shrink-0 min-h-12 px-4 py-2 border-b border-[#1e1d1b] bg-[#0e0e10] flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span id="agent-dot" class="w-2 h-2 rounded-full bg-[#e07a5f] shrink-0"></span>
-          <span class="font-mono text-xs font-medium text-zinc-200 truncate">agent-chat</span>
-          <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-800/80 text-zinc-400">frontier-max</span>
+          <span class="collapse-hide-desktop font-mono text-xs font-medium text-zinc-200 truncate">agent-chat</span>
+          <span class="collapse-hide-desktop font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-800/80 text-zinc-400">frontier-max</span>
         </div>
 
         <div class="flex items-center gap-1.5">
           <button
             id="skip-btn"
             type="button"
-            class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+            class="collapse-hide-desktop font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
             title="Skip animation and show finished site"
           >
             Skip &raquo;
@@ -396,52 +435,88 @@
           <button
             id="replay-btn"
             type="button"
-            class="hidden font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+            class="hidden collapse-hide-desktop font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
             title="Replay the build from a blank canvas"
           >
             &#8635; Replay
           </button>
+          <button
+            id="collapse-btn"
+            type="button"
+            aria-label="Minimise chat"
+            aria-expanded="true"
+            title="Minimise chat"
+            class="inline-flex items-center justify-center w-7 h-7 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+          >
+            <!-- Mobile: down when open, up when collapsed -->
+            <svg id="icon-mobile-down" class="w-3.5 h-3.5 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+            <svg id="icon-mobile-up" class="hidden w-3.5 h-3.5 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+            <!-- Desktop: right when open, left when collapsed -->
+            <svg id="icon-desktop-right" class="hidden lg:block w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <svg id="icon-desktop-left" class="hidden w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
         </div>
+
+        <!-- Vertical rail label shown only when collapsed on desktop -->
+        <button
+          id="collapsed-rail-label"
+          type="button"
+          class="hidden flex-1 items-center justify-center font-mono text-[11px] tracking-widest uppercase text-zinc-500 hover:text-zinc-200 transition-colors cursor-pointer [writing-mode:vertical-rl] rotate-180 select-none"
+          title="Expand chat"
+        >
+          agent-chat
+        </button>
       </div>
 
-      <!-- Chat Messages Feed -->
-      <div id="chat-feed" class="flex-1 overflow-y-auto p-4 space-y-3.5 text-[13px] leading-relaxed"></div>
+      <!-- Collapsible Chat Body -->
+      <div id="chat-body" class="flex-1 min-h-0 flex flex-col">
+        <!-- Chat Messages Feed -->
+        <div id="chat-feed" class="flex-1 overflow-y-auto p-4 space-y-3.5 text-[13px] leading-relaxed"></div>
 
-      <!-- Interactive Quick Actions (shown on sm+ once build finishes) -->
-      <div id="quick-actions" class="hidden shrink-0 px-4 py-2.5 border-t border-[#1e1d1b] bg-[#0d0d0f] flex-wrap gap-1.5">
-        <button data-action="slop" type="button" class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer">
-          Add AI slop back
-        </button>
-        <button data-action="enterprise" type="button" class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer">
-          10x enterprise mode
-        </button>
-      </div>
-
-      <!-- Prompt Input Bar -->
-      <form id="chat-form" class="shrink-0 p-2.5 lg:p-3.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-[#1e1d1b] bg-[#0e0e10]">
-        <div class="rounded-xl border border-zinc-800/90 bg-[#09090a] px-3 py-2 lg:px-3.5 lg:py-3 focus-within:border-zinc-600 transition-colors flex flex-col gap-2">
-          <div class="flex items-start gap-2.5">
-            <span class="font-mono text-sm text-[#e07a5f] select-none leading-relaxed">&rsaquo;</span>
-            <textarea
-              id="chat-input"
-              rows="2"
-              autocomplete="off"
-              placeholder="Ask the agent anything..."
-              class="flex-1 bg-transparent text-[16px] lg:text-[13px] leading-relaxed text-zinc-200 placeholder:text-zinc-500 focus:outline-none font-mono resize-none"
-            ></textarea>
-          </div>
-          <div class="flex items-center justify-between">
-            <span class="hidden sm:inline font-mono text-[10px] text-zinc-600">Enter to send</span>
-            <span class="sm:hidden"></span>
-            <button
-              type="submit"
-              class="font-mono text-xs px-3 py-1 rounded-md bg-zinc-800 text-zinc-200 hover:bg-zinc-700 hover:text-white transition-colors cursor-pointer"
-            >
-              Send &crarr;
-            </button>
-          </div>
+        <!-- Interactive Quick Actions (shown on sm+ once build finishes) -->
+        <div id="quick-actions" class="hidden shrink-0 px-4 py-2.5 border-t border-[#1e1d1b] bg-[#0d0d0f] flex-wrap gap-1.5">
+          <button data-action="slop" type="button" class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer">
+            Add AI slop back
+          </button>
+          <button data-action="enterprise" type="button" class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer">
+            10x enterprise mode
+          </button>
         </div>
-      </form>
+
+        <!-- Prompt Input Bar -->
+        <form id="chat-form" class="shrink-0 p-2.5 lg:p-3.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-[#1e1d1b] bg-[#0e0e10]">
+          <div class="rounded-xl border border-zinc-800/90 bg-[#09090a] px-3 py-2 lg:px-3.5 lg:py-3 focus-within:border-zinc-600 transition-colors flex flex-col gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="font-mono text-sm text-[#e07a5f] select-none leading-relaxed">&rsaquo;</span>
+              <textarea
+                id="chat-input"
+                rows="2"
+                autocomplete="off"
+                placeholder="Ask the agent anything..."
+                class="flex-1 bg-transparent text-[16px] lg:text-[13px] leading-relaxed text-zinc-200 placeholder:text-zinc-500 focus:outline-none font-mono resize-none"
+              ></textarea>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="hidden sm:inline font-mono text-[10px] text-zinc-600">Enter to send</span>
+              <span class="sm:hidden"></span>
+              <button
+                type="submit"
+                class="font-mono text-xs px-3 py-1 rounded-md bg-zinc-800 text-zinc-200 hover:bg-zinc-700 hover:text-white transition-colors cursor-pointer"
+              >
+                Send &crarr;
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
     </aside>
 
   </div>
@@ -471,6 +546,39 @@
       var skipBtn = document.getElementById('skip-btn');
       var replayBtn = document.getElementById('replay-btn');
       var agentDot = document.getElementById('agent-dot');
+      var chatPanel = document.getElementById('chat-panel');
+      var collapseBtn = document.getElementById('collapse-btn');
+      var collapsedRailLabel = document.getElementById('collapsed-rail-label');
+      var iconMobileDown = document.getElementById('icon-mobile-down');
+      var iconMobileUp = document.getElementById('icon-mobile-up');
+      var iconDesktopRight = document.getElementById('icon-desktop-right');
+      var iconDesktopLeft = document.getElementById('icon-desktop-left');
+
+      function setCollapsed(collapsed) {
+        chatPanel.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
+        collapseBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        collapseBtn.setAttribute('aria-label', collapsed ? 'Expand chat' : 'Minimise chat');
+        collapseBtn.setAttribute('title', collapsed ? 'Expand chat' : 'Minimise chat');
+
+        // Toggle mobile icons (down <-> up)
+        iconMobileDown.classList.toggle('hidden', collapsed);
+        iconMobileUp.classList.toggle('hidden', !collapsed);
+
+        // Toggle desktop icons (right <-> left)
+        iconDesktopRight.classList.toggle('lg:block', !collapsed);
+        iconDesktopLeft.classList.toggle('lg:block', collapsed);
+
+        if (!collapsed) scrollChat();
+      }
+
+      collapseBtn.addEventListener('click', function () {
+        var currentlyCollapsed = chatPanel.getAttribute('data-collapsed') === 'true';
+        setCollapsed(!currentlyCollapsed);
+      });
+
+      collapsedRailLabel.addEventListener('click', function () {
+        setCollapsed(false);
+      });
 
       var spinnerFrames = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
       var runToken = 0;
