@@ -373,7 +373,7 @@
     <!-- RIGHT: ALWAYS-VISIBLE AI AGENT CHAT SIDE PANEL -->
     <aside
       id="chat-panel"
-      class="shrink-0 w-full lg:w-[390px] xl:w-[420px] h-[46dvh] lg:h-full min-h-0 bg-[#0b0b0c] text-zinc-200 border-t lg:border-t-0 lg:border-l border-[#22211f] flex flex-col"
+      class="shrink-0 w-full lg:w-[390px] xl:w-[420px] h-[52dvh] lg:h-full min-h-0 bg-[#0b0b0c] text-zinc-200 border-t lg:border-t-0 lg:border-l border-[#22211f] flex flex-col"
       aria-label="AI Website Builder Chat"
     >
       <!-- Chat Header -->
@@ -407,8 +407,8 @@
       <!-- Chat Messages Feed -->
       <div id="chat-feed" class="flex-1 overflow-y-auto p-4 space-y-3.5 text-[13px] leading-relaxed"></div>
 
-      <!-- Interactive Quick Actions (shown once build finishes) -->
-      <div id="quick-actions" class="hidden shrink-0 px-4 py-2.5 border-t border-[#1e1d1b] bg-[#0d0d0f] flex flex-wrap gap-1.5">
+      <!-- Interactive Quick Actions (shown on sm+ once build finishes) -->
+      <div id="quick-actions" class="hidden shrink-0 px-4 py-2.5 border-t border-[#1e1d1b] bg-[#0d0d0f] flex-wrap gap-1.5">
         <button data-action="slop" type="button" class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer">
           Add AI slop back
         </button>
@@ -587,7 +587,7 @@
         isFinished = false;
         chatFeed.innerHTML = '';
         chatInput.value = '';
-        quickActions.classList.add('hidden');
+        quickActions.classList.remove('sm:flex');
         skipBtn.classList.remove('hidden');
         replayBtn.classList.add('hidden');
         enterpriseBanner.classList.add('hidden');
@@ -624,7 +624,7 @@
         addAgentMessage('Skipped the dramatic typing, removed the purple AI slop, and shipped the final site. Zero mistakes made. (Mostly.)');
         skipBtn.classList.add('hidden');
         replayBtn.classList.remove('hidden');
-        quickActions.classList.remove('hidden');
+        quickActions.classList.add('sm:flex');
         canvasScroll.scrollTop = 0;
       }
 
@@ -757,7 +757,7 @@
         isFinished = true;
         skipBtn.classList.add('hidden');
         replayBtn.classList.remove('hidden');
-        quickActions.classList.remove('hidden');
+        quickActions.classList.add('sm:flex');
         scrollChat();
       }
 
