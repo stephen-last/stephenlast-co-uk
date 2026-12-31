@@ -101,10 +101,37 @@
       transform: translate(0, 0);
     }
 
-    /* Subtle editorial film grain on final dark canvas */
+    /* Organic film grain on final dark canvas */
     .editorial-grain {
-      background-image: radial-gradient(rgba(235, 234, 230, 0.03) 1px, transparent 0);
-      background-size: 20px 20px;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Optical typography polish */
+    #stage-editorial h1,
+    #stage-editorial h2,
+    #stage-editorial h3,
+    #ed-contact p {
+      text-wrap: balance;
+    }
+    #stage-editorial p {
+      text-wrap: pretty;
+    }
+
+    /* Quiet row spotlighting on hover (pointer devices only) */
+    @media (hover: hover) {
+      .editorial-list > * {
+        transition: opacity 0.25s ease;
+      }
+      .editorial-list:hover > * {
+        opacity: 0.45;
+      }
+      .editorial-list > *:hover {
+        opacity: 1;
+      }
+      #ed-portrait-stage[data-placed="true"]:hover #ed-figma-hover {
+        opacity: 1;
+      }
     }
 
     /* STAGE 1: Raw 1999 HTML look (classic Netscape grey, not blinding white) */
@@ -292,18 +319,21 @@
       </div>
 
       <!-- STAGE 3+: Final Editorial Human-Crafted Site -->
-      <div id="stage-editorial" class="hidden min-h-full editorial-grain">
+      <div id="stage-editorial" class="hidden min-h-full editorial-grain @container overflow-x-clip">
 
         <!-- Enterprise Easter-Egg Banner (triggered only by quick button) -->
         <div id="enterprise-banner" class="hidden bg-[#e07a5f] text-[#111110] font-mono text-[11px] font-semibold text-center py-2 px-4 tracking-widest uppercase">
           SYNERGISTIC CLOUD-NATIVE BLOCKCHAIN THOUGHT LEADER &middot; 10X NINJA ROCKSTAR
         </div>
 
-        <div class="max-w-3xl mx-auto px-7 sm:px-12 py-12 sm:py-16 space-y-16">
+        <!-- Soft top scroll fade mask -->
+        <div aria-hidden="true" class="pointer-events-none sticky top-0 z-10 h-7 -mb-7 bg-gradient-to-b from-[#111110] via-[#111110]/70 to-transparent"></div>
+
+        <div class="max-w-3xl mx-auto px-7 sm:px-12 py-10 sm:py-14 space-y-8 sm:space-y-9">
 
           <!-- Editorial Hero -->
           <section id="ed-hero" class="hidden">
-            <div class="flex items-end border-b border-[#252422]">
+            <div class="flex items-center">
               <div id="ed-portrait-wrap" class="relative shrink-0 w-0 mr-0 transition-[width,margin] duration-400 ease-out">
                 <div id="ed-portrait-stage" class="hidden relative w-24 sm:w-28 md:w-32">
                   <img
@@ -311,24 +341,32 @@
                     src="portrait.png"
                     alt="Illustrated portrait of Stephen Last"
                     width="341"
-                    height="384"
+                    height="420"
                     class="w-full h-auto block select-none"
                   >
-                  <!-- Figma-style selection box with draggable corner handles -->
+                  <!-- Figma-style selection box with draggable corner handles (entrance animation) -->
                   <div id="ed-figma-box" class="pointer-events-none hidden absolute inset-0 border border-[#4f9cf9] opacity-100 transition-opacity duration-350">
                     <span class="absolute -top-[3.5px] -left-[3.5px] w-[7px] h-[7px] bg-white border border-[#4f9cf9]"></span>
                     <span class="absolute -top-[3.5px] -right-[3.5px] w-[7px] h-[7px] bg-white border border-[#4f9cf9]"></span>
                     <span class="absolute -bottom-[3.5px] -left-[3.5px] w-[7px] h-[7px] bg-white border border-[#4f9cf9]"></span>
                     <span class="absolute -bottom-[3.5px] -right-[3.5px] w-[7px] h-[7px] bg-white border border-[#4f9cf9]"></span>
                   </div>
+                  <!-- Cheeky Figma hover Easter egg once placed -->
+                  <div id="ed-figma-hover" aria-hidden="true" class="pointer-events-none absolute inset-0 border border-[#4f9cf9]/75 opacity-0 transition-opacity duration-200">
+                    <span class="absolute -top-[18px] -left-px bg-[#4f9cf9] text-[#0b0b0c] font-mono text-[9px] font-medium leading-none px-1.5 py-[3px] whitespace-nowrap rounded-t-[2px]">Stephen_final_v3.png</span>
+                    <span class="absolute -top-[3px] -left-[3px] w-[6px] h-[6px] bg-white border border-[#4f9cf9]"></span>
+                    <span class="absolute -top-[3px] -right-[3px] w-[6px] h-[6px] bg-white border border-[#4f9cf9]"></span>
+                    <span class="absolute -bottom-[3px] -left-[3px] w-[6px] h-[6px] bg-white border border-[#4f9cf9]"></span>
+                    <span class="absolute -bottom-[3px] -right-[3px] w-[6px] h-[6px] bg-white border border-[#4f9cf9]"></span>
+                  </div>
                 </div>
               </div>
-              <h1 class="pb-4 sm:pb-5 font-serif text-5xl sm:text-6xl md:text-7xl leading-[0.95] tracking-[-0.02em] text-[#f3f2ee] font-normal">
+              <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl leading-[0.95] tracking-[-0.02em] text-[#f3f2ee] font-normal">
                 Stephen <span class="italic text-[#d6d3cb]">Last</span>
               </h1>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-9 sm:pt-10">
               <div class="md:col-span-8 space-y-4">
                 <p class="text-lg sm:text-[19px] leading-[1.55] text-[#dfddd7]">
                   Building for the web for over 25 years. Currently a Senior Software Engineer at <a href="https://www.shopify.com" target="_blank" rel="noopener noreferrer" class="text-[#f3f2ee] underline decoration-2 decoration-[#95bf47] hover:decoration-[#b4d96c] underline-offset-4 transition-colors">Shopify</a>, working remotely across full-stack engineering, product delivery, and AI-native workflows.
@@ -338,18 +376,17 @@
                 </p>
               </div>
 
-              <div class="md:col-span-4 flex flex-col justify-between gap-4 md:border-l md:border-[#252422] md:pl-6">
-                <div class="space-y-1 font-mono text-[11px] text-[#8c8a84]">
-                  <div class="text-[#5e5c56] uppercase tracking-wider">Currently</div>
-                  <div class="text-[#ebeae6]">Shopify (Remote)</div>
-                  <div class="text-[#94928b]">Lincolnshire, UK</div>
-                  <div class="pt-2 text-[#5e5c56] uppercase tracking-wider">Since</div>
-                  <div class="text-[#ebeae6]">1998</div>
-                </div>
-                <div class="flex flex-wrap gap-x-5 gap-y-2 pt-2 font-mono text-xs">
-                  <a href="https://www.linkedin.com/in/stephenlast/" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
-                    LinkedIn &nearr;
-                  </a>
+              <div class="md:col-span-4 md:border-l md:border-[#252422] md:pl-6 @[860px]:ml-10 @[860px]:-mr-10 @[960px]:ml-16 @[960px]:-mr-16">
+                <div class="space-y-3 font-mono text-xs text-[#94928b]">
+                  <div>
+                    <span class="mr-1.5" aria-hidden="true">&#127468;&#127463;</span><a href="https://en.wikipedia.org/wiki/Sedgebrook" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">Sedgebrook, UK</a>
+                  </div>
+                  <div id="uk-time" class="text-[#8c8a84] tabular-nums"></div>
+                  <div>
+                    <a href="https://www.linkedin.com/in/stephenlast/" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
+                      LinkedIn &nearr;
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -357,11 +394,11 @@
 
           <!-- APPROACH -->
           <section id="ed-approach" class="hidden space-y-6">
-            <div id="approach" class="flex items-baseline justify-end border-b border-[#252422] pb-3 scroll-mt-10">
+            <div id="approach" class="flex items-baseline justify-end border-b border-[#252422] pb-3 scroll-mt-10 @[860px]:-mr-10 @[960px]:-mr-16">
               <h2 class="font-serif italic text-base text-[#78766f]">Craft over hype</h2>
             </div>
 
-            <div class="divide-y divide-[#22211f]">
+            <div class="editorial-list divide-y divide-[#22211f]">
               <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
                 <h3 class="sm:col-span-4 font-serif text-2xl text-[#f3f2ee] leading-snug">Product-minded engineering</h3>
                 <p class="sm:col-span-8 text-sm sm:text-[15px] text-[#9c9a93] leading-relaxed">
@@ -372,7 +409,7 @@
               <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
                 <h3 class="sm:col-span-4 font-serif text-2xl text-[#f3f2ee] leading-snug">Full-stack systems, frontend roots</h3>
                 <p class="sm:col-span-8 text-sm sm:text-[15px] text-[#9c9a93] leading-relaxed">
-                  Grounded in a long history of frontend craft and UX, with years of full-stack engineering across TypeScript, Node, GraphQL, APIs, databases, and scalable web architecture.
+                  Grounded in a long history of frontend craft and UX, with years of full-stack engineering across modern web stacks, APIs, data layers, and scalable architecture.
                 </p>
               </div>
 
@@ -387,14 +424,14 @@
 
           <!-- HISTORY -->
           <section id="ed-history" class="hidden space-y-6">
-            <div id="history" class="flex items-baseline justify-end border-b border-[#252422] pb-3 scroll-mt-10">
+            <div id="history" class="flex items-baseline justify-end border-b border-[#252422] pb-3 scroll-mt-10 @[860px]:-mr-10 @[960px]:-mr-16">
               <h2 class="font-serif italic text-base text-[#78766f]">1998 - Present</h2>
             </div>
 
-            <ol class="divide-y divide-[#22211f]">
+            <ol class="editorial-list divide-y divide-[#22211f]">
               <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
                 <div class="sm:col-span-4 space-y-0.5">
-                  <div class="font-mono text-[11px] text-[#e07a5f]">2022 - Present</div>
+                  <div class="font-mono text-[11px] tabular-nums text-[#e07a5f]">2022 - Present</div>
                   <h3 class="text-base font-semibold text-[#f3f2ee]">Shopify</h3>
                   <p class="text-xs text-[#8c8a84]">Senior Software Engineer</p>
                 </div>
@@ -405,7 +442,7 @@
 
               <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
                 <div class="sm:col-span-4 space-y-0.5">
-                  <div class="font-mono text-[11px] text-[#78766f]">2019 - 2022</div>
+                  <div class="font-mono text-[11px] tabular-nums text-[#78766f]">2019 - 2022</div>
                   <h3 class="text-base font-semibold text-[#f3f2ee]">Clario <span class="font-normal text-[#78766f]">(ERT)</span></h3>
                   <p class="text-xs text-[#8c8a84]">Senior Software Development Engineer</p>
                 </div>
@@ -416,7 +453,7 @@
 
               <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
                 <div class="sm:col-span-4 space-y-0.5">
-                  <div class="font-mono text-[11px] text-[#78766f]">2008 - 2019</div>
+                  <div class="font-mono text-[11px] tabular-nums text-[#78766f]">2008 - 2019</div>
                   <h3 class="text-base font-semibold text-[#f3f2ee]">Crusader Ltd</h3>
                   <p class="text-xs text-[#8c8a84]">Full Stack Web Developer</p>
                 </div>
@@ -427,7 +464,7 @@
 
               <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
                 <div class="sm:col-span-4 space-y-0.5">
-                  <div class="font-mono text-[11px] text-[#78766f]">1998 - 2008</div>
+                  <div class="font-mono text-[11px] tabular-nums text-[#78766f]">1998 - 2008</div>
                   <h3 class="text-base font-semibold text-[#f3f2ee]">Education Sector</h3>
                   <p class="text-xs text-[#8c8a84]">Webmaster &amp; Web Developer</p>
                 </div>
@@ -440,7 +477,7 @@
 
           <!-- CONTACT & COLOPHON -->
           <section id="ed-contact" class="hidden space-y-6">
-            <div id="contact" class="flex items-baseline justify-end border-b border-[#252422] pb-3 scroll-mt-10">
+            <div id="contact" class="flex items-baseline justify-end border-b border-[#252422] pb-3 scroll-mt-10 @[860px]:-mr-10 @[960px]:-mr-16">
               <h2 class="font-serif italic text-base text-[#78766f]">Say hello</h2>
             </div>
 
@@ -458,9 +495,8 @@
             </div>
           </section>
 
-          <footer id="ed-footer" class="hidden pt-8 border-t border-[#22211f] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-[#66645e]">
-            <span>&copy; 2027 Stephen Last</span>
-            <span>No purple gradients were harmed in the making of this page.</span>
+          <footer id="ed-footer" class="hidden pt-4 font-mono text-[11px] text-[#66645e] tabular-nums">
+            <span>&copy; 1998&ndash;<span id="copyright-year">2026</span> Stephen Last</span>
           </footer>
 
         </div>
@@ -760,6 +796,9 @@
 
       function scrollChat() {
         chatFeed.scrollTop = chatFeed.scrollHeight;
+        requestAnimationFrame(function () {
+          chatFeed.scrollTop = chatFeed.scrollHeight;
+        });
       }
 
       function scrollCanvasTo(el) {
@@ -854,6 +893,66 @@
         if (doScroll) scrollCanvasTo(el);
       }
 
+      function getStreamableTextNodes(root) {
+        var nodes = [];
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var node;
+        while ((node = walker.nextNode())) {
+          var source = typeof node._fullText === 'string' ? node._fullText : node.nodeValue;
+          if (!source || !source.trim()) continue;
+          if (node.parentElement && node.parentElement.closest('[aria-hidden="true"]')) continue;
+          nodes.push(node);
+        }
+        return nodes;
+      }
+
+      function restoreSectionText(el) {
+        var nodes = getStreamableTextNodes(el);
+        for (var i = 0; i < nodes.length; i++) {
+          if (typeof nodes[i]._fullText === 'string') {
+            nodes[i].nodeValue = nodes[i]._fullText;
+          }
+        }
+      }
+
+      async function streamSection(el, doScroll, token) {
+        var nodes = getStreamableTextNodes(el);
+        var targets = nodes.map(function (n) {
+          var isLiveTime = n.parentElement && n.parentElement.id === 'uk-time';
+          var text = (!isLiveTime && typeof n._fullText === 'string') ? n._fullText : n.nodeValue;
+          n._fullText = text;
+          n.nodeValue = '';
+          return text;
+        });
+
+        el.classList.remove('hidden');
+        var lastScrollHeight = canvasScroll ? canvasScroll.scrollHeight : 0;
+        if (doScroll && canvasScroll) {
+          canvasScroll.scrollTo({ top: canvasScroll.scrollHeight, behavior: 'smooth' });
+        }
+
+        for (var i = 0; i < nodes.length; i++) {
+          var node = nodes[i];
+          var full = targets[i];
+          var idx = 0;
+          while (idx < full.length) {
+            if (token !== runToken) return;
+            var chunk = 3 + (idx % 2);
+            idx = Math.min(full.length, idx + chunk);
+            node.nodeValue = full.slice(0, idx);
+            if (doScroll && canvasScroll && canvasScroll.scrollHeight > lastScrollHeight) {
+              lastScrollHeight = canvasScroll.scrollHeight;
+              canvasScroll.scrollTo({ top: lastScrollHeight, behavior: 'smooth' });
+            }
+            await sleep(14);
+          }
+        }
+
+        if (doScroll && canvasScroll) {
+          canvasScroll.scrollTo({ top: canvasScroll.scrollHeight, behavior: 'smooth' });
+        }
+      }
+
       var portraitTimers = [];
 
       function clearPortraitTimers() {
@@ -862,10 +961,11 @@
       }
 
       function setPortraitVisible(visible, animated) {
-        var openClasses = ['w-24', 'sm:w-28', 'md:w-32', 'mr-5', 'sm:mr-7'];
+        var openClasses = ['w-24', 'sm:w-28', 'md:w-32', 'mr-5', 'sm:mr-7', '@[860px]:-ml-9', '@[960px]:-ml-14'];
         var closedClasses = ['w-0', 'mr-0'];
 
         clearPortraitTimers();
+        edPortraitStage.removeAttribute('data-placed');
         edPortraitStage.classList.remove('animate-portrait-stamp', 'portrait-offset', 'portrait-drag-in');
         edFigmaBox.classList.add('hidden');
         edFigmaBox.classList.remove('opacity-0');
@@ -884,6 +984,7 @@
 
         if (!animated) {
           edPortraitStage.classList.remove('hidden');
+          edPortraitStage.setAttribute('data-placed', 'true');
           return;
         }
 
@@ -907,6 +1008,7 @@
               portraitTimers.push(setTimeout(function () {
                 edFigmaBox.classList.add('hidden');
                 edPortraitStage.classList.remove('portrait-drag-in');
+                edPortraitStage.setAttribute('data-placed', 'true');
               }, 380));
             }, 1100));
           }, 420));
@@ -930,6 +1032,7 @@
 
         setPortraitVisible(false, false);
         [edHero, edApproach, edHistory, edContact, edFooter].forEach(function (el) {
+          restoreSectionText(el);
           el.classList.add('hidden');
           el.classList.remove('animate-pop-in');
         });
@@ -948,8 +1051,10 @@
 
         setPortraitVisible(true, false);
         [edHero, edApproach, edHistory, edContact, edFooter].forEach(function (el) {
+          restoreSectionText(el);
           el.classList.remove('hidden');
         });
+        updateUkTime();
 
         chatFeed.innerHTML = '';
         addUserMessage('Build my personal website. Make no mistakes.');
@@ -1027,8 +1132,9 @@
         stageSlop.classList.add('hidden');
         setCanvasMode('mode-editorial');
         stageEditorial.classList.remove('hidden');
-        reveal(edHero, false);
         canvasScroll.scrollTop = 0;
+        await streamSection(edHero, false, token);
+        if (token !== runToken) return;
         addAgentMessage('Fair point. Killed the glowing orbs, confiscated the rocket emoji, and switched to warm ink and actual restraint.');
 
         await sleep(3600);
@@ -1066,7 +1172,8 @@
         await sleep(1150);
         if (token !== runToken) return;
 
-        reveal(edApproach, true);
+        await streamSection(edApproach, true, token);
+        if (token !== runToken) return;
         addAgentMessage('Tried "Agentic Full-Stack Product Systems Craftsman", cringed, and deleted it. Settled on Senior Software Engineer who actually ships.');
 
         await sleep(3800);
@@ -1082,7 +1189,8 @@
         await sleep(1300);
         if (token !== runToken) return;
 
-        reveal(edHistory, true);
+        await streamSection(edHistory, true, token);
+        if (token !== runToken) return;
         addAgentMessage('Compressed 25+ years into 4 clean rows. Quietly omitted the <marquee> and Dreamweaver years to protect your reputation.');
 
         await sleep(3600);
@@ -1101,15 +1209,18 @@
         await sleep(1200);
         if (token !== runToken) return;
 
-        reveal(edContact, true);
-        reveal(edFooter, false);
-        addAgentMessage('✓ Shipped. Lighthouse: 100. Zero tests failed (I didn\'t delete them, I swear).');
+        await streamSection(edContact, true, token);
+        if (token !== runToken) return;
+        await streamSection(edFooter, true, token);
+        if (token !== runToken) return;
+        addAgentMessage('🚀 Shipped. Lighthouse: 100. Zero tests failed (I didn\'t delete them, I swear).');
 
         isFinished = true;
         skipBtn.classList.add('hidden');
         replayBtn.classList.remove('hidden');
         quickActions.classList.add('sm:flex');
         scrollChat();
+        setTimeout(scrollChat, 80);
       }
 
       skipBtn.addEventListener('click', finishImmediately);
@@ -1167,7 +1278,35 @@
         addUserMessage(val);
 
         if (/replay|again|restart/i.test(val)) {
-          runBuildScript();
+          // Keep copyright year current
+      var copyrightYearEl = document.getElementById('copyright-year');
+      if (copyrightYearEl) copyrightYearEl.textContent = String(new Date().getFullYear());
+
+      // Live UK local time in hero metadata
+      var ukTimeEl = document.getElementById('uk-time');
+      function updateUkTime() {
+        if (!ukTimeEl) return;
+        try {
+          var now = new Date();
+          var time = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/London',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+          }).format(now).toLowerCase();
+          var tzParts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/London',
+            timeZoneName: 'short'
+          }).formatToParts(now);
+          var tzPart = tzParts.find(function (p) { return p.type === 'timeZoneName'; });
+          var tz = tzPart ? tzPart.value.replace(/^GMT\+0$/, 'GMT').replace(/^GMT\+1$/, 'BST') : 'GMT';
+          ukTimeEl.textContent = time + ' ' + tz;
+        } catch (err) {}
+      }
+      updateUkTime();
+      setInterval(updateUkTime, 30000);
+
+      runBuildScript();
           return;
         }
         if (/slop|purple|ai/i.test(val)) {
@@ -1196,6 +1335,34 @@
         'Say hi -> https://www.linkedin.com/in/stephenlast/',
         'font-family:monospace;line-height:1.6;'
       );
+
+      // Keep copyright year current
+      var copyrightYearEl = document.getElementById('copyright-year');
+      if (copyrightYearEl) copyrightYearEl.textContent = String(new Date().getFullYear());
+
+      // Live UK local time in hero metadata
+      var ukTimeEl = document.getElementById('uk-time');
+      function updateUkTime() {
+        if (!ukTimeEl) return;
+        try {
+          var now = new Date();
+          var time = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/London',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+          }).format(now).toLowerCase();
+          var tzParts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/London',
+            timeZoneName: 'short'
+          }).formatToParts(now);
+          var tzPart = tzParts.find(function (p) { return p.type === 'timeZoneName'; });
+          var tz = tzPart ? tzPart.value.replace(/^GMT\+0$/, 'GMT').replace(/^GMT\+1$/, 'BST') : 'GMT';
+          ukTimeEl.textContent = time + ' ' + tz;
+        } catch (err) {}
+      }
+      updateUkTime();
+      setInterval(updateUkTime, 30000);
 
       runBuildScript();
     })();
