@@ -59,10 +59,21 @@
     }
 
     @keyframes sweep {
-      0% { transform: translateX(-100%); opacity: 0; }
-      20% { opacity: 1; }
-      80% { opacity: 1; }
-      100% { transform: translateX(100%); opacity: 0; }
+      0% { transform: translateY(-100%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(200%); opacity: 0; }
+    }
+
+    @keyframes portraitStamp {
+      0% {
+        opacity: 0;
+        transform: translate(-34px, 28px) scale(1.08);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-34px, 28px) scale(1);
+      }
     }
 
     .animate-pop-in {
@@ -75,6 +86,19 @@
 
     .sweep-anim {
       animation: sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .portrait-offset {
+      transform: translate(-34px, 28px);
+    }
+
+    .animate-portrait-stamp {
+      animation: portraitStamp 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .portrait-drag-in {
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate(0, 0);
     }
 
     /* Subtle editorial film grain on final dark canvas */
@@ -137,9 +161,21 @@
     }
 
     @media (min-width: 1024px) {
+      #chat-panel {
+        width: var(--chat-width, 390px);
+      }
+
+      #chat-panel[data-resizing="true"] {
+        transition: none !important;
+      }
+
       #chat-panel[data-collapsed="true"] {
         height: 100% !important;
         width: 48px !important;
+      }
+
+      #chat-panel[data-collapsed="true"] #chat-resize-handle {
+        display: none;
       }
 
       #chat-panel[data-collapsed="true"] #chat-header {
@@ -159,6 +195,18 @@
         display: flex;
       }
     }
+
+    @media (min-width: 1280px) {
+      #chat-panel {
+        width: var(--chat-width, 420px);
+      }
+    }
+
+    body.resizing-chat {
+      cursor: col-resize !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
   </style>
 </head>
 <body class="h-dvh overflow-hidden bg-[#111110] text-[#ebeae6] font-sans antialiased selection:bg-[#e07a5f]/25 selection:text-[#f4a28c]">
@@ -170,7 +218,7 @@
 
       <!-- Transition sweep overlay -->
       <div id="sweep-overlay" class="pointer-events-none fixed inset-0 z-40 hidden overflow-hidden">
-        <div id="sweep-bar" class="w-1/2 h-full bg-gradient-to-r from-transparent via-[#e07a5f]/15 to-transparent"></div>
+        <div id="sweep-bar" class="w-full h-1/2 bg-gradient-to-b from-transparent to-[#e07a5f]/15 border-b border-[#e07a5f]/40"></div>
       </div>
 
       <!-- STAGE 0: Blank Canvas -->
@@ -192,7 +240,6 @@
         <p class="text-sm text-neutral-700">Lincolnshire, UK. Remote.</p>
         <p class="text-sm space-x-3 pt-2">
           <a href="https://www.linkedin.com/in/stephenlast/" target="_blank" rel="noopener noreferrer" class="text-blue-900 underline">LinkedIn</a>
-          <a href="https://github.com/stephen-last" target="_blank" rel="noopener noreferrer" class="text-blue-900 underline">GitHub</a>
         </p>
       </div>
 
@@ -255,17 +302,36 @@
         <div class="max-w-3xl mx-auto px-7 sm:px-12 py-12 sm:py-16 space-y-16">
 
           <!-- Editorial Hero -->
-          <section id="ed-hero" class="hidden space-y-7">
-            <div>
-              <h1 class="font-serif text-6xl sm:text-7xl leading-[0.98] tracking-[-0.02em] text-[#f3f2ee] font-normal">
+          <section id="ed-hero" class="hidden">
+            <div class="flex items-end border-b border-[#252422]">
+              <div id="ed-portrait-wrap" class="relative shrink-0 w-0 mr-0 transition-[width,margin] duration-400 ease-out">
+                <div id="ed-portrait-stage" class="hidden relative w-24 sm:w-28 md:w-32">
+                  <img
+                    id="ed-portrait-img"
+                    src="portrait.png"
+                    alt="Illustrated portrait of Stephen Last"
+                    width="341"
+                    height="384"
+                    class="w-full h-auto block select-none"
+                  >
+                  <!-- Figma-style selection box with draggable corner handles -->
+                  <div id="ed-figma-box" class="pointer-events-none hidden absolute inset-0 border border-[#4f9cf9] opacity-100 transition-opacity duration-350">
+                    <span class="absolute -top-[3.5px] -left-[3.5px] w-[7px] h-[7px] bg-white border border-[#4f9cf9]"></span>
+                    <span class="absolute -top-[3.5px] -right-[3.5px] w-[7px] h-[7px] bg-white border border-[#4f9cf9]"></span>
+                    <span class="absolute -bottom-[3.5px] -left-[3.5px] w-[7px] h-[7px] bg-white border border-[#4f9cf9]"></span>
+                    <span class="absolute -bottom-[3.5px] -right-[3.5px] w-[7px] h-[7px] bg-white border border-[#4f9cf9]"></span>
+                  </div>
+                </div>
+              </div>
+              <h1 class="pb-4 sm:pb-5 font-serif text-5xl sm:text-6xl md:text-7xl leading-[0.95] tracking-[-0.02em] text-[#f3f2ee] font-normal">
                 Stephen <span class="italic text-[#d6d3cb]">Last</span>
               </h1>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-5 border-t border-[#252422]">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-6">
               <div class="md:col-span-8 space-y-4">
                 <p class="text-lg sm:text-[19px] leading-[1.55] text-[#dfddd7]">
-                  Building for the web for over 25 years. Currently a Senior Software Engineer at <a href="https://www.shopify.com" target="_blank" rel="noopener noreferrer" class="text-[#f3f2ee] underline decoration-[#95bf47] hover:decoration-[#b4d96c] underline-offset-4 transition-colors">Shopify</a>, working remotely across full-stack engineering, product delivery, and AI-native workflows.
+                  Building for the web for over 25 years. Currently a Senior Software Engineer at <a href="https://www.shopify.com" target="_blank" rel="noopener noreferrer" class="text-[#f3f2ee] underline decoration-2 decoration-[#95bf47] hover:decoration-[#b4d96c] underline-offset-4 transition-colors">Shopify</a>, working remotely across full-stack engineering, product delivery, and AI-native workflows.
                 </p>
                 <p class="text-sm sm:text-[15px] leading-relaxed text-[#94928b]">
                   I started out as a webmaster in 1998 with a deep background in frontend craft, and have evolved alongside the web - building end-to-end full-stack systems, APIs, and modern agentic workflows.
@@ -283,9 +349,6 @@
                 <div class="flex flex-wrap gap-x-5 gap-y-2 pt-2 font-mono text-xs">
                   <a href="https://www.linkedin.com/in/stephenlast/" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
                     LinkedIn &nearr;
-                  </a>
-                  <a href="https://github.com/stephen-last" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
-                    GitHub &nearr;
                   </a>
                 </div>
               </div>
@@ -391,9 +454,6 @@
                 <a href="https://www.linkedin.com/in/stephenlast/" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
                   LinkedIn &nearr;
                 </a>
-                <a href="https://github.com/stephen-last" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
-                  GitHub &nearr;
-                </a>
               </div>
             </div>
           </section>
@@ -412,9 +472,21 @@
     <aside
       id="chat-panel"
       data-collapsed="false"
-      class="shrink-0 w-full lg:w-[390px] xl:w-[420px] h-[52dvh] lg:h-full min-h-0 bg-[#0b0b0c] text-zinc-200 border-t lg:border-t-0 lg:border-l border-[#22211f] flex flex-col transition-[width] duration-200"
+      class="relative shrink-0 w-full h-[52dvh] lg:h-full min-h-0 bg-[#0b0b0c] text-zinc-200 border-t lg:border-t-0 lg:border-l border-[#22211f] flex flex-col transition-[width] duration-200"
       aria-label="AI Website Builder Chat"
     >
+      <!-- Draggable left edge handle (desktop only) -->
+      <div
+        id="chat-resize-handle"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize chat panel"
+        tabindex="0"
+        title="Drag to resize chat (double-click to reset)"
+        class="hidden lg:block group absolute inset-y-0 -left-1 w-2.5 z-20 cursor-col-resize touch-none focus:outline-none"
+      >
+        <div class="mx-auto h-full w-[2px] bg-transparent group-hover:bg-zinc-600/80 group-focus-visible:bg-[#e07a5f] group-data-[active=true]:bg-[#e07a5f] transition-colors"></div>
+      </div>
       <!-- Chat Header -->
       <div id="chat-header" class="shrink-0 min-h-12 px-4 py-2 border-b border-[#1e1d1b] bg-[#0e0e10] flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
@@ -534,6 +606,9 @@
       var enterpriseBanner = document.getElementById('enterprise-banner');
 
       var edHero = document.getElementById('ed-hero');
+      var edPortraitWrap = document.getElementById('ed-portrait-wrap');
+      var edPortraitStage = document.getElementById('ed-portrait-stage');
+      var edFigmaBox = document.getElementById('ed-figma-box');
       var edApproach = document.getElementById('ed-approach');
       var edHistory = document.getElementById('ed-history');
       var edContact = document.getElementById('ed-contact');
@@ -547,6 +622,7 @@
       var replayBtn = document.getElementById('replay-btn');
       var agentDot = document.getElementById('agent-dot');
       var chatPanel = document.getElementById('chat-panel');
+      var resizeHandle = document.getElementById('chat-resize-handle');
       var collapseBtn = document.getElementById('collapse-btn');
       var collapsedRailLabel = document.getElementById('collapsed-rail-label');
       var iconMobileDown = document.getElementById('icon-mobile-down');
@@ -578,6 +654,93 @@
 
       collapsedRailLabel.addEventListener('click', function () {
         setCollapsed(false);
+      });
+
+      // Draggable left edge to resize chat panel on desktop (lg+)
+      var MIN_CHAT_WIDTH = 320;
+      var MIN_CANVAS_WIDTH = 320;
+
+      function getMaxChatWidth() {
+        return Math.max(
+          MIN_CHAT_WIDTH,
+          Math.min(Math.floor(window.innerWidth * 0.7), window.innerWidth - MIN_CANVAS_WIDTH)
+        );
+      }
+
+      function clampChatWidth(width) {
+        return Math.round(Math.max(MIN_CHAT_WIDTH, Math.min(getMaxChatWidth(), width)));
+      }
+
+      function setChatWidth(width) {
+        var clamped = clampChatWidth(width);
+        chatPanel.style.setProperty('--chat-width', clamped + 'px');
+        resizeHandle.setAttribute('aria-valuenow', String(clamped));
+      }
+
+      var isResizing = false;
+      var resizeStartX = 0;
+      var resizeStartWidth = 0;
+
+      function stopResize(pointerId) {
+        if (!isResizing) return;
+        isResizing = false;
+        chatPanel.removeAttribute('data-resizing');
+        resizeHandle.removeAttribute('data-active');
+        document.body.classList.remove('resizing-chat');
+        if (typeof pointerId === 'number' && resizeHandle.hasPointerCapture(pointerId)) {
+          resizeHandle.releasePointerCapture(pointerId);
+        }
+      }
+
+      resizeHandle.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (window.innerWidth < 1024 || chatPanel.getAttribute('data-collapsed') === 'true') return;
+        e.preventDefault();
+        isResizing = true;
+        resizeStartX = e.clientX;
+        resizeStartWidth = chatPanel.getBoundingClientRect().width;
+        chatPanel.setAttribute('data-resizing', 'true');
+        resizeHandle.setAttribute('data-active', 'true');
+        document.body.classList.add('resizing-chat');
+        resizeHandle.setPointerCapture(e.pointerId);
+      });
+
+      resizeHandle.addEventListener('pointermove', function (e) {
+        if (!isResizing) return;
+        var delta = resizeStartX - e.clientX;
+        setChatWidth(resizeStartWidth + delta);
+      });
+
+      resizeHandle.addEventListener('pointerup', function (e) {
+        stopResize(e.pointerId);
+      });
+
+      resizeHandle.addEventListener('pointercancel', function (e) {
+        stopResize(e.pointerId);
+      });
+
+      resizeHandle.addEventListener('dblclick', function () {
+        chatPanel.style.removeProperty('--chat-width');
+        resizeHandle.removeAttribute('aria-valuenow');
+      });
+
+      resizeHandle.addEventListener('keydown', function (e) {
+        if (window.innerWidth < 1024 || chatPanel.getAttribute('data-collapsed') === 'true') return;
+        var step = e.shiftKey ? 64 : 24;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setChatWidth(chatPanel.getBoundingClientRect().width + step);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setChatWidth(chatPanel.getBoundingClientRect().width - step);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        var current = parseFloat(chatPanel.style.getPropertyValue('--chat-width'));
+        if (!isNaN(current) && window.innerWidth >= 1024) {
+          setChatWidth(current);
+        }
       });
 
       var spinnerFrames = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
@@ -623,7 +786,7 @@
         var wrap = document.createElement('div');
         wrap.className = 'flex justify-end animate-chat-in';
         wrap.innerHTML =
-          '<div class="max-w-[88%] rounded-xl rounded-br-sm bg-zinc-800/90 text-zinc-100 px-3.5 py-2 border border-zinc-700/60">' +
+          '<div class="max-w-[80%] rounded-xl rounded-br-sm bg-[#1e2633] text-zinc-100 px-3.5 py-2 border border-[#2f3d52]/80">' +
           escapeHtml(text) +
           '</div>';
         chatFeed.appendChild(wrap);
@@ -642,7 +805,7 @@
         var wrap = document.createElement('div');
         wrap.className = 'flex justify-start animate-chat-in';
         wrap.innerHTML =
-          '<div class="max-w-[92%] rounded-xl rounded-bl-sm bg-[#151518] text-zinc-300 px-3.5 py-2.5 border border-zinc-800/80">' +
+          '<div class="max-w-[84%] rounded-xl rounded-bl-sm bg-[#151518] text-zinc-300 px-3.5 py-2.5 border border-zinc-800/80">' +
           escapeHtml(text) +
           '</div>';
         chatFeed.appendChild(wrap);
@@ -691,6 +854,65 @@
         if (doScroll) scrollCanvasTo(el);
       }
 
+      var portraitTimers = [];
+
+      function clearPortraitTimers() {
+        portraitTimers.forEach(function (t) { clearTimeout(t); });
+        portraitTimers = [];
+      }
+
+      function setPortraitVisible(visible, animated) {
+        var openClasses = ['w-24', 'sm:w-28', 'md:w-32', 'mr-5', 'sm:mr-7'];
+        var closedClasses = ['w-0', 'mr-0'];
+
+        clearPortraitTimers();
+        edPortraitStage.classList.remove('animate-portrait-stamp', 'portrait-offset', 'portrait-drag-in');
+        edFigmaBox.classList.add('hidden');
+        edFigmaBox.classList.remove('opacity-0');
+        edFigmaBox.classList.add('opacity-100');
+
+        if (!visible) {
+          edPortraitStage.classList.add('hidden');
+          edPortraitWrap.classList.remove.apply(edPortraitWrap.classList, openClasses);
+          edPortraitWrap.classList.add.apply(edPortraitWrap.classList, closedClasses);
+          return;
+        }
+
+        // Step 1: Move the name across to make space
+        edPortraitWrap.classList.remove.apply(edPortraitWrap.classList, closedClasses);
+        edPortraitWrap.classList.add.apply(edPortraitWrap.classList, openClasses);
+
+        if (!animated) {
+          edPortraitStage.classList.remove('hidden');
+          return;
+        }
+
+        // Step 2: Stamp portrait onto canvas slightly left & down with Figma selection box
+        portraitTimers.push(setTimeout(function () {
+          edPortraitStage.classList.remove('hidden');
+          edPortraitStage.classList.add('portrait-offset', 'animate-portrait-stamp');
+          edFigmaBox.classList.remove('hidden');
+
+          // Step 3: Drag portrait smoothly into place on the rule, then fade out the selection box
+          portraitTimers.push(setTimeout(function () {
+            edPortraitStage.classList.remove('animate-portrait-stamp');
+            void edPortraitStage.offsetWidth;
+            edPortraitStage.classList.remove('portrait-offset');
+            edPortraitStage.classList.add('portrait-drag-in');
+
+            portraitTimers.push(setTimeout(function () {
+              edFigmaBox.classList.remove('opacity-100');
+              edFigmaBox.classList.add('opacity-0');
+
+              portraitTimers.push(setTimeout(function () {
+                edFigmaBox.classList.add('hidden');
+                edPortraitStage.classList.remove('portrait-drag-in');
+              }, 380));
+            }, 1100));
+          }, 420));
+        }, 420));
+      }
+
       function resetAll() {
         isFinished = false;
         chatFeed.innerHTML = '';
@@ -706,6 +928,7 @@
         stageSlop.classList.add('hidden');
         stageEditorial.classList.add('hidden');
 
+        setPortraitVisible(false, false);
         [edHero, edApproach, edHistory, edContact, edFooter].forEach(function (el) {
           el.classList.add('hidden');
           el.classList.remove('animate-pop-in');
@@ -723,6 +946,7 @@
         stageSlop.classList.add('hidden');
         stageEditorial.classList.remove('hidden');
 
+        setPortraitVisible(true, false);
         [edHero, edApproach, edHistory, edContact, edFooter].forEach(function (el) {
           el.classList.remove('hidden');
         });
@@ -746,57 +970,57 @@
         // TURN 1: Blank -> Raw 1999 HTML
         await typeIntoInput('Build my personal website. Make no mistakes.', token);
         if (token !== runToken) return;
-        await showThinking(1150, token);
+        await showThinking(1650, token);
         if (token !== runToken) return;
 
         addToolPill('read("25_years_of_experience.md")');
-        await sleep(750);
+        await sleep(1200);
         if (token !== runToken) return;
         addToolPill('delete("2021_open_to_work_banner.html")');
-        await sleep(750);
+        await sleep(1250);
         if (token !== runToken) return;
 
         stageBlank.classList.add('hidden');
         setCanvasMode('mode-raw');
         reveal(stageRaw, false);
-        addAgentMessage('Done. Zero mistakes. Pure semantic HTML - just like 1999.');
+        addAgentMessage('Done. Zero mistakes. Just raw HTML, as Sir Tim Berners-Lee intended.');
 
-        await sleep(2300);
+        await sleep(3400);
         if (token !== runToken) return;
 
         // TURN 2: Raw -> Peak AI Slop (visual joke!)
         await typeIntoInput('Looks a bit boring. Make it modern.', token);
         if (token !== runToken) return;
-        await showThinking(1100, token);
+        await showThinking(1600, token);
         if (token !== runToken) return;
 
         addToolPill('install("tailwindcss@4")');
-        await sleep(700);
+        await sleep(1150);
         if (token !== runToken) return;
-        addToolPill('add("purple-glow", "bento-cards", "sparkles")');
-        await sleep(750);
+        addToolPill('add("purple-glow", "bento-cards", "sparkles", "unearned-confidence")');
+        await sleep(1300);
         if (token !== runToken) return;
 
         stageRaw.classList.add('hidden');
         setCanvasMode('mode-slop');
         reveal(stageSlop, false);
         canvasScroll.scrollTop = 0;
-        addAgentMessage('Boom. Purple gradients, glowing orbs, pulsing badge, and 3 identical bento cards. Peak 2026.');
+        addAgentMessage('You\'re absolutely right! Added purple gradients, glowing orbs, a pulsing availability dot, and 3 identical bento cards. You are now a SaaS.');
 
-        await sleep(2800);
+        await sleep(4200);
         if (token !== runToken) return;
 
         // TURN 3: Roast the AI slop -> Transform into bespoke editorial dark design
         await typeIntoInput('Ugh, it looks like an AI built it. Strip the slop and give it actual taste.', token);
         if (token !== runToken) return;
-        await showThinking(1200, token);
+        await showThinking(1750, token);
         if (token !== runToken) return;
 
         addToolPill('remove("purple-gradients", "sparkles", "10x-buzzwords")');
-        await sleep(800);
+        await sleep(1250);
         if (token !== runToken) return;
         addToolPill('apply("editorial-typography", "actual-restraint")');
-        await sleep(800);
+        await sleep(1250);
         if (token !== runToken) return;
 
         triggerSweep();
@@ -805,57 +1029,76 @@
         stageEditorial.classList.remove('hidden');
         reveal(edHero, false);
         canvasScroll.scrollTop = 0;
-        addAgentMessage('Fair point. Killed the glowing orbs and switched to warm ink, editorial serif type, and actual restraint.');
+        addAgentMessage('Fair point. Killed the glowing orbs, confiscated the rocket emoji, and switched to warm ink and actual restraint.');
 
-        await sleep(2400);
+        await sleep(3600);
         if (token !== runToken) return;
 
-        // TURN 4: Approach + Product Engineer joke
+        // TURN 4: Illustrated portrait stamped & dragged into place like Figma
+        await typeIntoInput('Now add one of those arty illustrated portraits of me. Make me look like I have strong opinions about coffee.', token);
+        if (token !== runToken) return;
+        await showThinking(1600, token);
+        if (token !== runToken) return;
+
+        addToolPill('trace("headshot.jpg", { style: "graphic-novel", hairline: "generous" })');
+        await sleep(1300);
+        if (token !== runToken) return;
+        addToolPill('align("portrait", { closeEnough: false })');
+        await sleep(1150);
+        if (token !== runToken) return;
+
+        setPortraitVisible(true, true);
+        addAgentMessage('Stamped it in, eyeballed the alignment, nudged it 34px into place. Don\'t tell the designers.');
+
+        await sleep(4600);
+        if (token !== runToken) return;
+
+        // TURN 5: Approach + Product Engineer joke
         await typeIntoInput('Add how I work. Should I call myself a Product Engineer?', token);
         if (token !== runToken) return;
-        await showThinking(1050, token);
+        await showThinking(1600, token);
         if (token !== runToken) return;
 
         addToolPill('scan("2026_tech_job_titles")');
-        await sleep(750);
+        await sleep(1200);
         if (token !== runToken) return;
         addToolPill('render("01_approach")');
-        await sleep(700);
+        await sleep(1150);
         if (token !== runToken) return;
 
         reveal(edApproach, true);
-        addAgentMessage('Drafted "AI-Native Full-Stack Product Systems Architect", then immediately deleted it. Settled on Senior Software Engineer who actually ships.');
+        addAgentMessage('Tried "Agentic Full-Stack Product Systems Craftsman", cringed, and deleted it. Settled on Senior Software Engineer who actually ships.');
 
-        await sleep(2500);
+        await sleep(3800);
         if (token !== runToken) return;
 
-        // TURN 5: Experience
+        // TURN 6: Experience
         await typeIntoInput('Add my experience. Keep it snappy, nobody reads 12 bullets.', token);
         if (token !== runToken) return;
-        await showThinking(1050, token);
+        await showThinking(1600, token);
         if (token !== runToken) return;
 
-        addToolPill('compress("1998-2026", { fluff: 0 })');
-        await sleep(800);
+        addToolPill('compress("1998-2026", { dropFlashAndJQuery: true })');
+        await sleep(1300);
         if (token !== runToken) return;
 
         reveal(edHistory, true);
-        addAgentMessage('Compressed 25+ years into 4 clean rows: Shopify, Clario, Crusader, and the late-90s webmaster era.');
+        addAgentMessage('Compressed 25+ years into 4 clean rows. Quietly omitted the <marquee> and Dreamweaver years to protect your reputation.');
 
-        await sleep(2300);
+        await sleep(3600);
         if (token !== runToken) return;
 
-        // TURN 6: Contact & Ship
-        await typeIntoInput('Add contact links and ship it. Don\'t break prod.', token);
+        // TURN 7: Contact & Ship
+        await typeIntoInput('Good thinking, thanks! Now add a link so people can find me and ship it. Don\'t break prod.', token);
         if (token !== runToken) return;
-        await showThinking(1000, token);
+        await showThinking(1550, token);
         if (token !== runToken) return;
 
         addToolPill('check("production") // wait, this IS prod');
-        await sleep(750);
+        await sleep(1300);
         if (token !== runToken) return;
         addToolPill('deploy("cloudflare://stephenlast.com")');
-        await sleep(750);
+        await sleep(1200);
         if (token !== runToken) return;
 
         reveal(edContact, true);
