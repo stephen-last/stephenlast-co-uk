@@ -1,206 +1,857 @@
-
 <!DOCTYPE html>
-<html>
+<!--
+  Are you reading code, like it's 2025?
+  Brave. Most people just hand the URL to an agent and ask for a summary.
+
+  Since you're here: yes, this whole thing is a single static HTML file
+  pretending to be an AI website builder. No build step, no 400MB node_modules.
+
+  - Stephen Last (https://stephenlast.com)
+-->
+<html lang="en">
 <head>
-  <title>Stephen Last, Senior Software Engineer</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stephen Last - Senior Software Engineer</title>
+  <meta name="description" content="Senior Software Engineer at Shopify with 25+ years building for the web. Focused on full-stack engineering, product delivery, and AI-native workflows.">
+  <meta name="author" content="Stephen Last">
+  <link rel="canonical" href="https://stephenlast.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
 
-  <meta name="author" content="Stephen Last" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stephenlast.com/">
+  <meta property="og:title" content="Stephen Last - Senior Software Engineer">
+  <meta property="og:description" content="Senior Software Engineer at Shopify with 25+ years building for the web. Focused on full-stack engineering, product delivery, and AI-native workflows.">
 
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/screen.css">
-  <link rel="stylesheet" href="css/print.css" media="print">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes chatIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sweep {
+      0% { transform: translateX(-100%); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+
+    .animate-pop-in {
+      animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-chat-in {
+      animation: chatIn 0.28s ease-out forwards;
+    }
+
+    .sweep-anim {
+      animation: sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Subtle editorial film grain on final dark canvas */
+    .editorial-grain {
+      background-image: radial-gradient(rgba(235, 234, 230, 0.03) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* STAGE 1: Raw 1999 HTML look (classic Netscape grey, not blinding white) */
+    .mode-raw {
+      background-color: #b8b8b4 !important;
+      color: #111111 !important;
+      font-family: Georgia, "Times New Roman", serif !important;
+    }
+
+    /* STAGE 2: Peak AI Slop look */
+    .mode-slop {
+      background-color: #070711 !important;
+      color: #f8fafc !important;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(168, 85, 247, 0.28), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 20%, rgba(34, 211, 238, 0.18), transparent 65%),
+        radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.18) 1px, transparent 0) !important;
+      background-size: 100% 100%, 100% 100%, 24px 24px !important;
+    }
+
+    /* STAGE 3: Editorial human-crafted dark look */
+    .mode-editorial {
+      background-color: #111110 !important;
+      color: #ebeae6 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(140, 138, 132, 0.25);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(140, 138, 132, 0.45);
+    }
+  </style>
 </head>
-<body>
+<body class="h-screen overflow-hidden bg-[#111110] text-[#ebeae6] font-sans antialiased selection:bg-[#e07a5f]/25 selection:text-[#f4a28c]">
 
-<div class="cv">
+  <div class="h-full w-full flex flex-col lg:flex-row overflow-hidden">
 
-<header>
-  <div class="name">
-    <h1>Stephen Last</h1>
-    <p>Senior Software Engineer</p>
-  </div>
-  <div class="contact">
-    <ul>
-      <li>Sedgebrook, Lincolnshire, UK</li>
-      <li><a href="https://www.linkedin.com/in/stephenlast/">linkedin.com/in/stephenlast</a></li>
-      <li class="phone-number"></li>
-      <li class="email"></li>
-    </ul>
-  </div>
-</header>
+    <!-- LEFT: LIVE WEBSITE CANVAS (no browser chrome) -->
+    <div id="canvas-scroll" class="relative flex-1 min-w-0 h-full overflow-y-auto bg-[#111110] transition-colors duration-700">
 
-<main>
-  <div class="desc-and-current-job">
-    <div class="description">
-      <p>Senior software engineer with 20+ years experience. Primarily JavaScript focused (client &amp; server), but also skilled in many related technologies.</p>
-      <p>Open to full-time, permanent positions, and strongly favor remote working.</p>
+      <!-- Transition sweep overlay -->
+      <div id="sweep-overlay" class="pointer-events-none fixed inset-0 z-40 hidden overflow-hidden">
+        <div id="sweep-bar" class="w-1/2 h-full bg-gradient-to-r from-transparent via-[#e07a5f]/15 to-transparent"></div>
+      </div>
+
+      <!-- STAGE 0: Blank Canvas -->
+      <div id="stage-blank" class="h-full min-h-[400px] flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-11 h-11 rounded-lg border border-dashed border-[#2c2b28] flex items-center justify-center mb-4 text-[#5e5c56]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M9 12h6M12 9v6"></path>
+          </svg>
+        </div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#5e5c56] mb-1.5">Blank Canvas</p>
+        <p class="text-sm text-[#78766f]">Waiting for instructions&hellip;</p>
+      </div>
+
+      <!-- STAGE 1: Raw 1999 HTML Draft -->
+      <div id="stage-raw" class="hidden max-w-2xl mx-auto px-8 py-14 space-y-4">
+        <h1 class="text-3xl font-bold text-black">Stephen Last</h1>
+        <p class="text-base text-neutral-800">Senior Software Engineer at Shopify. Building websites since 1998.</p>
+        <p class="text-sm text-neutral-700">Lincolnshire, UK. Remote.</p>
+        <p class="text-sm space-x-3 pt-2">
+          <a href="https://www.linkedin.com/in/stephenlast/" target="_blank" rel="noopener noreferrer" class="text-blue-900 underline">LinkedIn</a>
+          <a href="https://github.com/stephen-last" target="_blank" rel="noopener noreferrer" class="text-blue-900 underline">GitHub</a>
+        </p>
+      </div>
+
+      <!-- STAGE 2: Peak AI Slop Draft (the visual gag!) -->
+      <div id="stage-slop" class="hidden max-w-3xl mx-auto px-6 sm:px-10 py-14 space-y-10">
+        <div class="text-center space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-purple-500/40 bg-purple-500/10 text-xs font-mono text-purple-300">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+            </span>
+            <span>✨ Crafting Digital Experiences ✨</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-purple-200 to-cyan-300 bg-clip-text text-transparent">
+            Hi, I'm Stephen Last 👋
+          </h1>
+
+          <p class="text-base text-slate-400 max-w-xl mx-auto">
+            Passionate 10x Senior Software Engineer transforming ideas into blazingly fast, scalable, cutting-edge web solutions at Shopify.
+          </p>
+
+          <div class="flex justify-center gap-3">
+            <span class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-sm font-semibold shadow-lg shadow-purple-500/25">
+              Let's Connect 🚀
+            </span>
+            <span class="px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-slate-200 text-sm font-medium">
+              View My Work
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl border border-purple-500/25 bg-white/[0.04] backdrop-blur space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-sm">⚡</div>
+            <h3 class="font-semibold text-white text-sm">Blazing Fast</h3>
+            <p class="text-xs text-slate-400">Leveraging next-gen synergy for optimal user journeys.</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-cyan-500/25 bg-white/[0.04] backdrop-blur space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-white text-sm">🧠</div>
+            <h3 class="font-semibold text-white text-sm">AI-Powered</h3>
+            <p class="text-xs text-slate-400">Disrupting paradigms with agentic innovation.</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-emerald-500/25 bg-white/[0.04] backdrop-blur space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white text-sm">🎯</div>
+            <h3 class="font-semibold text-white text-sm">Pixel Perfect</h3>
+            <p class="text-xs text-slate-400">Elevating modern interfaces to the next level.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 3+: Final Editorial Human-Crafted Site -->
+      <div id="stage-editorial" class="hidden min-h-full editorial-grain">
+
+        <!-- Enterprise Easter-Egg Banner (triggered only by quick button) -->
+        <div id="enterprise-banner" class="hidden bg-[#e07a5f] text-[#111110] font-mono text-[11px] font-semibold text-center py-2 px-4 tracking-widest uppercase">
+          SYNERGISTIC CLOUD-NATIVE BLOCKCHAIN THOUGHT LEADER &middot; 10X NINJA ROCKSTAR
+        </div>
+
+        <div class="max-w-3xl mx-auto px-7 sm:px-12 py-12 sm:py-16 space-y-16">
+
+          <!-- Editorial Hero -->
+          <section id="ed-hero" class="hidden space-y-7">
+            <div>
+              <h1 class="font-serif text-6xl sm:text-7xl leading-[0.98] tracking-[-0.02em] text-[#f3f2ee] font-normal">
+                Stephen <span class="italic text-[#d6d3cb]">Last</span>
+              </h1>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-5 border-t border-[#252422]">
+              <div class="md:col-span-8 space-y-4">
+                <p class="text-lg sm:text-[19px] leading-[1.55] text-[#dfddd7]">
+                  Building for the web for over 25 years. Currently a Senior Software Engineer at <a href="https://www.shopify.com" target="_blank" rel="noopener noreferrer" class="text-[#f3f2ee] underline decoration-[#95bf47] hover:decoration-[#b4d96c] underline-offset-4 transition-colors">Shopify</a>, working remotely across full-stack engineering, product delivery, and AI-native workflows.
+                </p>
+                <p class="text-sm sm:text-[15px] leading-relaxed text-[#94928b]">
+                  I started out as a webmaster in 1998 with a deep background in frontend craft, and have evolved alongside the web - building end-to-end full-stack systems, APIs, and modern agentic workflows.
+                </p>
+              </div>
+
+              <div class="md:col-span-4 flex flex-col justify-between gap-4 md:border-l md:border-[#252422] md:pl-6">
+                <div class="space-y-1 font-mono text-[11px] text-[#8c8a84]">
+                  <div class="text-[#5e5c56] uppercase tracking-wider">Currently</div>
+                  <div class="text-[#ebeae6]">Shopify (Remote)</div>
+                  <div class="text-[#94928b]">Lincolnshire, UK</div>
+                  <div class="pt-2 text-[#5e5c56] uppercase tracking-wider">Since</div>
+                  <div class="text-[#ebeae6]">1998</div>
+                </div>
+                <div class="flex flex-wrap gap-x-5 gap-y-2 pt-2 font-mono text-xs">
+                  <a href="https://www.linkedin.com/in/stephenlast/" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
+                    LinkedIn &nearr;
+                  </a>
+                  <a href="https://github.com/stephen-last" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
+                    GitHub &nearr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- APPROACH -->
+          <section id="ed-approach" class="hidden space-y-6">
+            <div id="approach" class="flex items-baseline justify-end border-b border-[#252422] pb-3 scroll-mt-10">
+              <h2 class="font-serif italic text-base text-[#78766f]">Craft over hype</h2>
+            </div>
+
+            <div class="divide-y divide-[#22211f]">
+              <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                <h3 class="sm:col-span-4 font-serif text-2xl text-[#f3f2ee] leading-snug">Product-minded engineering</h3>
+                <p class="sm:col-span-8 text-sm sm:text-[15px] text-[#9c9a93] leading-relaxed">
+                  The job is increasingly about deciding <em>what</em> is worth building and making sure it solves the right problem - bridging user experience, architecture, and pragmatic shipping from idea to production.
+                </p>
+              </div>
+
+              <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                <h3 class="sm:col-span-4 font-serif text-2xl text-[#f3f2ee] leading-snug">Full-stack systems, frontend roots</h3>
+                <p class="sm:col-span-8 text-sm sm:text-[15px] text-[#9c9a93] leading-relaxed">
+                  Grounded in a long history of frontend craft and UX, with years of full-stack engineering across TypeScript, Node, GraphQL, APIs, databases, and scalable web architecture.
+                </p>
+              </div>
+
+              <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                <h3 class="sm:col-span-4 font-serif text-2xl text-[#f3f2ee] leading-snug">AI-native delivery</h3>
+                <p class="sm:col-span-8 text-sm sm:text-[15px] text-[#9c9a93] leading-relaxed">
+                  Using modern AI tools and agentic workflows to ship faster and explore bolder ideas, paired with decades of engineering judgement to keep quality, reliability, and taste high.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- HISTORY -->
+          <section id="ed-history" class="hidden space-y-6">
+            <div id="history" class="flex items-baseline justify-end border-b border-[#252422] pb-3 scroll-mt-10">
+              <h2 class="font-serif italic text-base text-[#78766f]">1998 - Present</h2>
+            </div>
+
+            <ol class="divide-y divide-[#22211f]">
+              <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                <div class="sm:col-span-4 space-y-0.5">
+                  <div class="font-mono text-[11px] text-[#e07a5f]">2022 - Present</div>
+                  <h3 class="text-base font-semibold text-[#f3f2ee]">Shopify</h3>
+                  <p class="text-xs text-[#8c8a84]">Senior Software Engineer</p>
+                </div>
+                <p class="sm:col-span-8 text-sm text-[#9c9a93] leading-relaxed">
+                  Building commerce software at global scale in a distributed, remote-first engineering organisation - working across modern web stacks and AI-accelerated workflows.
+                </p>
+              </li>
+
+              <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                <div class="sm:col-span-4 space-y-0.5">
+                  <div class="font-mono text-[11px] text-[#78766f]">2019 - 2022</div>
+                  <h3 class="text-base font-semibold text-[#f3f2ee]">Clario <span class="font-normal text-[#78766f]">(ERT)</span></h3>
+                  <p class="text-xs text-[#8c8a84]">Senior Software Development Engineer</p>
+                </div>
+                <p class="sm:col-span-8 text-sm text-[#9c9a93] leading-relaxed">
+                  Built clinical trial software for mobile/tablet and internal React, Node &amp; GraphQL web apps. Tech Advisory Board member; recipient of the <em>Extraordinary Endeavour Award</em> and <em>Best Team Player 2021</em>.
+                </p>
+              </li>
+
+              <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                <div class="sm:col-span-4 space-y-0.5">
+                  <div class="font-mono text-[11px] text-[#78766f]">2008 - 2019</div>
+                  <h3 class="text-base font-semibold text-[#f3f2ee]">Crusader Ltd</h3>
+                  <p class="text-xs text-[#8c8a84]">Full Stack Web Developer</p>
+                </div>
+                <p class="sm:col-span-8 text-sm text-[#9c9a93] leading-relaxed">
+                  Architected custom e-commerce storefronts, a warehouse tablet stock management app, and order-processing systems across React, Node, GraphQL, MongoDB, and AWS.
+                </p>
+              </li>
+
+              <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                <div class="sm:col-span-4 space-y-0.5">
+                  <div class="font-mono text-[11px] text-[#78766f]">1998 - 2008</div>
+                  <h3 class="text-base font-semibold text-[#f3f2ee]">Education Sector</h3>
+                  <p class="text-xs text-[#8c8a84]">Webmaster &amp; Web Developer</p>
+                </div>
+                <p class="sm:col-span-8 text-sm text-[#9c9a93] leading-relaxed">
+                  Built public websites, staff intranets, and internal web systems across Castle College Nottingham, Broxtowe College, and Bilborough College.
+                </p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- CONTACT & COLOPHON -->
+          <section id="ed-contact" class="hidden space-y-6">
+            <div id="contact" class="flex items-baseline justify-end border-b border-[#252422] pb-3 scroll-mt-10">
+              <h2 class="font-serif italic text-base text-[#78766f]">Say hello</h2>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+              <p class="font-serif text-3xl sm:text-4xl text-[#f3f2ee] leading-tight">
+                Always happy to talk<br>
+                engineering, AI workflows,<br>
+                or interesting problems.
+              </p>
+              <div class="flex items-center gap-6 font-mono text-xs shrink-0 pb-1">
+                <a href="https://www.linkedin.com/in/stephenlast/" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
+                  LinkedIn &nearr;
+                </a>
+                <a href="https://github.com/stephen-last" target="_blank" rel="noopener noreferrer" class="text-[#ebeae6] hover:text-[#e07a5f] transition-colors underline underline-offset-4 decoration-[#3a3936] hover:decoration-[#e07a5f]">
+                  GitHub &nearr;
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <footer id="ed-footer" class="hidden pt-8 border-t border-[#22211f] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-[#66645e]">
+            <span>&copy; 2027 Stephen Last</span>
+            <span>No purple gradients were harmed in the making of this page.</span>
+          </footer>
+
+        </div>
+      </div>
+
     </div>
 
-    <section>
-      <h2>Current Position</h2>
-
-      <section class="job">
-        <div class="job-header">
-          <h3>Senior Software Development Engineer</h3>
-          <p class="company">Clario (formerly ERT)</p>
-          <p class="time-period">March 2019 to Present</p>
+    <!-- RIGHT: ALWAYS-VISIBLE AI AGENT CHAT SIDE PANEL -->
+    <aside
+      id="chat-panel"
+      class="shrink-0 w-full lg:w-[390px] xl:w-[420px] h-[42vh] lg:h-full bg-[#0b0b0c] text-zinc-200 border-t lg:border-t-0 lg:border-l border-[#22211f] flex flex-col"
+      aria-label="AI Website Builder Chat"
+    >
+      <!-- Chat Header -->
+      <div class="shrink-0 h-12 px-4 border-b border-[#1e1d1b] bg-[#0e0e10] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="agent-dot" class="w-2 h-2 rounded-full bg-[#e07a5f] shrink-0"></span>
+          <span class="font-mono text-xs font-medium text-zinc-200 truncate">agent-chat</span>
+          <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-800/80 text-zinc-400">frontier-max</span>
         </div>
-        <ul>
-          <li>Senior member of a worldwide group of 60+ software engineers</li>
-          <li>Winner of the 'Best Team Player 2021' award</li>
-          <li>Recipient of an 'Extraordinary Endeavour Award', the highest award available, signed off by the Senior Management Team</li>
-          <li>Write software deployed to tablets and mobiles used in pharmaceutical clinical trials, for big pharmaceutical clients (JavaScript, HTML, CSS/LESS, SQL Server, GitLab, Jasmine)</li>
-          <li>Created a web app used by internal teams for viewing clinical trial data (JavaScript, ReactJS, NodeJS, GraphQL, Tailwind CSS, SQL Server, GitLab, Jest, React Testing Library)</li>
-          <li>Frequent contributor (and reviewer) of company product codebases</li>
-          <li>Member of the 'Tech Advisory Board' technical group of managers &amp; senior engineers</li>
-          <li>100% of projects delivered on time, even with frequently changing client requirements</li>
-          <li>Involved in the full project lifecycle (spec, planning, code, tests, support)</li>
-          <li>Work closely with different functional groups, in project teams with colleagues based around the world (solution designers, database engineers, project managers, test engineers)</li>
-          <li>Triage and often provide solutions for customer care tickets</li>
-          <li>Involved in UK engineering recruitment, onboarding &amp; mentorship</li>
-        </ul>
-      </section>
-    </section>
 
-    <section class="previous-work">
-      <h2>Previous Work Experience</h2>
-
-      <section class="job">
-        <div class="job-header">
-          <h3>Full Stack Web Developer</h3>
-          <p class="company">Crusader Ltd</p>
-          <p class="time-period">July 2008 to March 2019</p>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="skip-btn"
+            type="button"
+            class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+            title="Skip animation and show finished site"
+          >
+            Skip &raquo;
+          </button>
+          <button
+            id="replay-btn"
+            type="button"
+            class="hidden font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+            title="Replay the build from a blank canvas"
+          >
+            &#8635; Replay
+          </button>
         </div>
-        <ul>
-          <li>Company webmaster</li>
-          <li>Created new e-commerce software to run all company online stores (ReactJS (with server rendering), Redux, NodeJS, GraphQL, MongoDB, AWS S3/CloudFront)</li>
-          <li>Created and maintained all company external websites with a focus on performance, responsive design, SEO, and non-technical maintenance</li>
-          <li>Created a NodeJS command line program to take data and images (resized and uploaded to AWS) from a product database, to populate online stores</li>
-          <li>Created a stock management web app which runs on tablets, with barcode scanner integration, for use by the warehouse team (ReactJS/Redux single page application)</li>
-          <li>Created a sales order processing web app which imports orders and payments (from company online stores, eBay, Amazon, PayPal &amp; SagePay), and manages the process of picking, packing and dispatching orders</li>
-        </ul>
-      </section>
+      </div>
 
-      <section class="job">
-        <div class="job-header">
-          <h3>Senior Web Technologies Developer</h3>
-          <p class="company">Castle College Nottingham</p>
-          <p class="time-period">June 2006 to July 2008</p>
-        </div>
-        <ul class="tight">
-          <li>College webmaster</li>
-          <li>Created public website and internal staff Intranet</li>
-          <li>College electronic advertising</li>
-          <li>Created many smaller internal online systems</li>
-        </ul>
-      </section>
+      <!-- Chat Messages Feed -->
+      <div id="chat-feed" class="flex-1 overflow-y-auto p-4 space-y-3.5 text-[13px] leading-relaxed"></div>
 
-      <section class="job">
-        <div class="job-header">
-          <h3>Internet Technology Specialist</h3>
-          <p class="company">Broxtowe College</p>
-          <p class="time-period">October 2003 to June 2006</p>
-        </div>
-        <ul class="tight">
-          <li>College webmaster</li>
-          <li>Created public website and internal staff Intranet</li>
-        </ul>
-      </section>
+      <!-- Interactive Quick Actions (shown once build finishes) -->
+      <div id="quick-actions" class="hidden shrink-0 px-4 py-2.5 border-t border-[#1e1d1b] bg-[#0d0d0f] flex flex-wrap gap-1.5">
+        <button data-action="slop" type="button" class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer">
+          Add AI slop back
+        </button>
+        <button data-action="enterprise" type="button" class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer">
+          10x enterprise mode
+        </button>
+      </div>
 
-      <section class="job">
-        <div class="job-header">
-          <h3>Website &amp; Electronic Materials Development Officer</h3>
-          <p class="company">Bilborough College</p>
-          <p class="time-period">April 2001 to October 2003</p>
+      <!-- Prompt Input Bar -->
+      <form id="chat-form" class="shrink-0 p-3.5 border-t border-[#1e1d1b] bg-[#0e0e10]">
+        <div class="rounded-xl border border-zinc-800/90 bg-[#09090a] px-3.5 py-3 focus-within:border-zinc-600 transition-colors flex flex-col gap-2.5">
+          <div class="flex items-start gap-2.5">
+            <span class="font-mono text-sm text-[#e07a5f] select-none leading-relaxed">&rsaquo;</span>
+            <textarea
+              id="chat-input"
+              rows="2"
+              autocomplete="off"
+              placeholder="Ask the agent anything..."
+              class="flex-1 bg-transparent text-[13px] leading-relaxed text-zinc-200 placeholder:text-zinc-500 focus:outline-none font-mono resize-none"
+            ></textarea>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] text-zinc-600">Enter to send</span>
+            <button
+              type="submit"
+              class="font-mono text-xs px-3 py-1 rounded-md bg-zinc-800 text-zinc-200 hover:bg-zinc-700 hover:text-white transition-colors cursor-pointer"
+            >
+              Send &crarr;
+            </button>
+          </div>
         </div>
-        <ul class="tight">
-          <li>College webmaster</li>
-          <li>Created college's first ever website and internal Intranet</li>
-        </ul>
-      </section>
+      </form>
+    </aside>
 
-      <section class="job">
-        <div class="job-header">
-          <h3>IT Technician</h3>
-          <p class="company">Bilborough College</p>
-          <p class="time-period">September 1998 to April 2001</p>
-        </div>
-        <ul class="tight">
-          <li>Maintenance and Support of 250+ computers &amp; related equipment</li>
-          <li>Support for over 1,000 users (staff &amp; students)</li>
-        </ul>
-      </section>
-    </section>
   </div>
 
-  <div class="lists">
-    <section class="list">
-      <h3>Technologies &amp; Libraries</h3>
-      <ul>
-        <li>JavaScript (ES6+, React, Node, GraphQL)</li>
-        <li>HTML &amp; CSS (inc SASS, BEM &amp; Tailwind)</li>
-        <li>Git, GitLab &amp; GitKraken</li>
-        <li>Jasmine, Jest &amp; React Testing Library</li>
-        <li>Babel, Webpack &amp; Vite</li>
-        <li>SQL Server &amp; MongoDB</li>
-      </ul>
-    </section>
+  <script>
+    (function () {
+      var canvasScroll = document.getElementById('canvas-scroll');
+      var sweepOverlay = document.getElementById('sweep-overlay');
+      var sweepBar = document.getElementById('sweep-bar');
 
-    <section class="list">
-      <h3>Key Abilities</h3>
-      <ul>
-        <li>Taking initiative and purserving through difficulties</li>
-        <li>Efficiently working through technical problems, independently and in teams</li>
-        <li>Completing tasks with thoroughness, accuracy &amp; consistency</li>
-        <li>Working productively in project teams and meeting deadlines</li>
-        <li>Learning unfamiliar systems and codebases quickly</li>
-      </ul>
-    </section>
+      var stageBlank = document.getElementById('stage-blank');
+      var stageRaw = document.getElementById('stage-raw');
+      var stageSlop = document.getElementById('stage-slop');
+      var stageEditorial = document.getElementById('stage-editorial');
+      var enterpriseBanner = document.getElementById('enterprise-banner');
 
-    <section class="list">
-      <h3>Areas of Interest</h3>
-      <ul>
-        <li>User Experience (UX)</li>
-        <li>Web and app systems design</li>
-        <li>Web performance</li>
-        <li>New technologies &amp; libraries</li>
-      </ul>
-    </section>
+      var edHero = document.getElementById('ed-hero');
+      var edApproach = document.getElementById('ed-approach');
+      var edHistory = document.getElementById('ed-history');
+      var edContact = document.getElementById('ed-contact');
+      var edFooter = document.getElementById('ed-footer');
 
-    <p class="exposure-to">Previous experience or exposure to: Continuous Integration (CI), Docker, Nginx, Redux, Parcel, AWS, eBay APIs, Google APIs, PayPal APIs &amp; SagePay APIs.</p>
+      var chatFeed = document.getElementById('chat-feed');
+      var chatInput = document.getElementById('chat-input');
+      var chatForm = document.getElementById('chat-form');
+      var quickActions = document.getElementById('quick-actions');
+      var skipBtn = document.getElementById('skip-btn');
+      var replayBtn = document.getElementById('replay-btn');
+      var agentDot = document.getElementById('agent-dot');
 
-    <section style="break-before: always;">
-      <h2>Education</h2>
+      var spinnerFrames = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+      var runToken = 0;
+      var isFinished = false;
 
-      <section class="job">
-        <div class="job-header">
-          <h3>Clarendon College</h3>
-          <p class="company">(Now Nottingham College)</p>
-          <p class="time-period">September 1995 to September 1998</p>
-        </div>
-        <ul class="tight">
-          <li>IT GNVQ Advanced - Pass (Equivalent to 2 A-Levels)</li>
-          <li>IT GNVQ Intermediate - Pass</li>
-        </ul>
-      </section>
+      function sleep(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
 
-      <section class="job">
-        <div class="job-header">
-          <h3>Wilsthorpe School</h3>
-          <p class="company">Long Eaton</p>
-          <p class="time-period">September 1990 to September 1995</p>
-        </div>
-        <ul class="tight">
-          <li>9 GCSEs (Including Maths and English)</li>
-        </ul>
-      </section>
-    </section>
-  </div>
-</main>
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
 
-</div>
+      function scrollChat() {
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+      }
+
+      function scrollCanvasTo(el) {
+        if (!el || !canvasScroll) return;
+        setTimeout(function () {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 120);
+      }
+
+      function setCanvasMode(mode) {
+        canvasScroll.classList.remove('mode-raw', 'mode-slop', 'mode-editorial');
+        if (mode) canvasScroll.classList.add(mode);
+      }
+
+      function triggerSweep() {
+        sweepOverlay.classList.remove('hidden');
+        sweepBar.classList.remove('sweep-anim');
+        void sweepBar.offsetWidth;
+        sweepBar.classList.add('sweep-anim');
+        setTimeout(function () { sweepOverlay.classList.add('hidden'); }, 950);
+      }
+
+      function addUserMessage(text) {
+        var wrap = document.createElement('div');
+        wrap.className = 'flex justify-end animate-chat-in';
+        wrap.innerHTML =
+          '<div class="max-w-[88%] rounded-xl rounded-br-sm bg-zinc-800/90 text-zinc-100 px-3.5 py-2 border border-zinc-700/60">' +
+          escapeHtml(text) +
+          '</div>';
+        chatFeed.appendChild(wrap);
+        scrollChat();
+      }
+
+      function addToolPill(label) {
+        var el = document.createElement('div');
+        el.className = 'flex items-center gap-2 font-mono text-[11px] text-zinc-400 pl-1 animate-chat-in';
+        el.innerHTML = '<span class="text-[#e07a5f]">●</span><span>' + escapeHtml(label) + '</span>';
+        chatFeed.appendChild(el);
+        scrollChat();
+      }
+
+      function addAgentMessage(text) {
+        var wrap = document.createElement('div');
+        wrap.className = 'flex justify-start animate-chat-in';
+        wrap.innerHTML =
+          '<div class="max-w-[92%] rounded-xl rounded-bl-sm bg-[#151518] text-zinc-300 px-3.5 py-2.5 border border-zinc-800/80">' +
+          escapeHtml(text) +
+          '</div>';
+        chatFeed.appendChild(wrap);
+        scrollChat();
+      }
+
+      async function typeIntoInput(text, token) {
+        chatInput.value = '';
+        for (var i = 0; i < text.length; i++) {
+          if (token !== runToken) return;
+          chatInput.value += text[i];
+          await sleep(38 + Math.random() * 24);
+        }
+        await sleep(380);
+        if (token !== runToken) return;
+        chatInput.value = '';
+        addUserMessage(text);
+      }
+
+      async function showThinking(ms, token) {
+        agentDot.classList.add('animate-pulse');
+        var row = document.createElement('div');
+        row.className = 'flex items-center gap-2 font-mono text-[11px] text-amber-300/85 pl-1 animate-chat-in';
+        chatFeed.appendChild(row);
+        scrollChat();
+
+        var start = Date.now();
+        var f = 0;
+        while (Date.now() - start < ms) {
+          if (token !== runToken) {
+            row.remove();
+            agentDot.classList.remove('animate-pulse');
+            return;
+          }
+          row.textContent = spinnerFrames[f % spinnerFrames.length] + ' Thinking...';
+          f++;
+          await sleep(85);
+        }
+        row.remove();
+        agentDot.classList.remove('animate-pulse');
+      }
+
+      function reveal(el, doScroll) {
+        el.classList.remove('hidden');
+        el.classList.add('animate-pop-in');
+        if (doScroll) scrollCanvasTo(el);
+      }
+
+      function resetAll() {
+        isFinished = false;
+        chatFeed.innerHTML = '';
+        chatInput.value = '';
+        quickActions.classList.add('hidden');
+        skipBtn.classList.remove('hidden');
+        replayBtn.classList.add('hidden');
+        enterpriseBanner.classList.add('hidden');
+
+        setCanvasMode('mode-editorial');
+        stageBlank.classList.remove('hidden');
+        stageRaw.classList.add('hidden');
+        stageSlop.classList.add('hidden');
+        stageEditorial.classList.add('hidden');
+
+        [edHero, edApproach, edHistory, edContact, edFooter].forEach(function (el) {
+          el.classList.add('hidden');
+          el.classList.remove('animate-pop-in');
+        });
+        canvasScroll.scrollTop = 0;
+      }
+
+      function finishImmediately() {
+        runToken++;
+        isFinished = true;
+        agentDot.classList.remove('animate-pulse');
+        setCanvasMode('mode-editorial');
+        stageBlank.classList.add('hidden');
+        stageRaw.classList.add('hidden');
+        stageSlop.classList.add('hidden');
+        stageEditorial.classList.remove('hidden');
+
+        [edHero, edApproach, edHistory, edContact, edFooter].forEach(function (el) {
+          el.classList.remove('hidden');
+        });
+
+        chatFeed.innerHTML = '';
+        addUserMessage('Build my personal website. Make no mistakes.');
+        addAgentMessage('Skipped the dramatic typing, removed the purple AI slop, and shipped the final site. Zero mistakes made. (Mostly.)');
+        skipBtn.classList.add('hidden');
+        replayBtn.classList.remove('hidden');
+        quickActions.classList.remove('hidden');
+        canvasScroll.scrollTop = 0;
+      }
+
+      async function runBuildScript() {
+        var token = ++runToken;
+        resetAll();
+
+        await sleep(900);
+        if (token !== runToken) return;
+
+        // TURN 1: Blank -> Raw 1999 HTML
+        await typeIntoInput('Build my personal website. Make no mistakes.', token);
+        if (token !== runToken) return;
+        await showThinking(1150, token);
+        if (token !== runToken) return;
+
+        addToolPill('read("25_years_of_experience.md")');
+        await sleep(750);
+        if (token !== runToken) return;
+        addToolPill('delete("2021_open_to_work_banner.html")');
+        await sleep(750);
+        if (token !== runToken) return;
+
+        stageBlank.classList.add('hidden');
+        setCanvasMode('mode-raw');
+        reveal(stageRaw, false);
+        addAgentMessage('Done. Zero mistakes. Pure semantic HTML - just like 1999.');
+
+        await sleep(2300);
+        if (token !== runToken) return;
+
+        // TURN 2: Raw -> Peak AI Slop (visual joke!)
+        await typeIntoInput('Looks a bit boring. Make it modern.', token);
+        if (token !== runToken) return;
+        await showThinking(1100, token);
+        if (token !== runToken) return;
+
+        addToolPill('install("tailwindcss@4")');
+        await sleep(700);
+        if (token !== runToken) return;
+        addToolPill('add("purple-glow", "bento-cards", "sparkles")');
+        await sleep(750);
+        if (token !== runToken) return;
+
+        stageRaw.classList.add('hidden');
+        setCanvasMode('mode-slop');
+        reveal(stageSlop, false);
+        canvasScroll.scrollTop = 0;
+        addAgentMessage('Boom. Purple gradients, glowing orbs, pulsing badge, and 3 identical bento cards. Peak 2026.');
+
+        await sleep(2800);
+        if (token !== runToken) return;
+
+        // TURN 3: Roast the AI slop -> Transform into bespoke editorial dark design
+        await typeIntoInput('Ugh, it looks like an AI built it. Strip the slop and give it actual taste.', token);
+        if (token !== runToken) return;
+        await showThinking(1200, token);
+        if (token !== runToken) return;
+
+        addToolPill('remove("purple-gradients", "sparkles", "10x-buzzwords")');
+        await sleep(800);
+        if (token !== runToken) return;
+        addToolPill('apply("editorial-typography", "actual-restraint")');
+        await sleep(800);
+        if (token !== runToken) return;
+
+        triggerSweep();
+        stageSlop.classList.add('hidden');
+        setCanvasMode('mode-editorial');
+        stageEditorial.classList.remove('hidden');
+        reveal(edHero, false);
+        canvasScroll.scrollTop = 0;
+        addAgentMessage('Fair point. Killed the glowing orbs and switched to warm ink, editorial serif type, and actual restraint.');
+
+        await sleep(2400);
+        if (token !== runToken) return;
+
+        // TURN 4: Approach + Product Engineer joke
+        await typeIntoInput('Add how I work. Should I call myself a Product Engineer?', token);
+        if (token !== runToken) return;
+        await showThinking(1050, token);
+        if (token !== runToken) return;
+
+        addToolPill('scan("2026_tech_job_titles")');
+        await sleep(750);
+        if (token !== runToken) return;
+        addToolPill('render("01_approach")');
+        await sleep(700);
+        if (token !== runToken) return;
+
+        reveal(edApproach, true);
+        addAgentMessage('Drafted "AI-Native Full-Stack Product Systems Architect", then immediately deleted it. Settled on Senior Software Engineer who actually ships.');
+
+        await sleep(2500);
+        if (token !== runToken) return;
+
+        // TURN 5: Experience
+        await typeIntoInput('Add my experience. Keep it snappy, nobody reads 12 bullets.', token);
+        if (token !== runToken) return;
+        await showThinking(1050, token);
+        if (token !== runToken) return;
+
+        addToolPill('compress("1998-2026", { fluff: 0 })');
+        await sleep(800);
+        if (token !== runToken) return;
+
+        reveal(edHistory, true);
+        addAgentMessage('Compressed 25+ years into 4 clean rows: Shopify, Clario, Crusader, and the late-90s webmaster era.');
+
+        await sleep(2300);
+        if (token !== runToken) return;
+
+        // TURN 6: Contact & Ship
+        await typeIntoInput('Add contact links and ship it. Don\'t break prod.', token);
+        if (token !== runToken) return;
+        await showThinking(1000, token);
+        if (token !== runToken) return;
+
+        addToolPill('check("production") // wait, this IS prod');
+        await sleep(750);
+        if (token !== runToken) return;
+        addToolPill('deploy("cloudflare://stephenlast.com")');
+        await sleep(750);
+        if (token !== runToken) return;
+
+        reveal(edContact, true);
+        reveal(edFooter, false);
+        addAgentMessage('✓ Shipped. Lighthouse: 100. Zero tests failed (I didn\'t delete them, I swear).');
+
+        isFinished = true;
+        skipBtn.classList.add('hidden');
+        replayBtn.classList.remove('hidden');
+        quickActions.classList.remove('hidden');
+        scrollChat();
+      }
+
+      skipBtn.addEventListener('click', finishImmediately);
+      replayBtn.addEventListener('click', runBuildScript);
+
+      // Quick action buttons
+      quickActions.addEventListener('click', async function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+
+        if (action === 'slop') {
+          addUserMessage('Put the AI slop version back for a second.');
+          stageEditorial.classList.add('hidden');
+          setCanvasMode('mode-slop');
+          stageSlop.classList.remove('hidden');
+          canvasScroll.scrollTop = 0;
+          await sleep(2200);
+          stageSlop.classList.add('hidden');
+          setCanvasMode('mode-editorial');
+          stageEditorial.classList.remove('hidden');
+          addAgentMessage('Nope. You were right the first time. Reverted before anyone saw.');
+        } else if (action === 'enterprise') {
+          addUserMessage('Make it 10x more enterprise.');
+          enterpriseBanner.classList.remove('hidden');
+          canvasScroll.scrollTo({ top: 0, behavior: 'smooth' });
+          await sleep(2000);
+          enterpriseBanner.classList.add('hidden');
+          addAgentMessage('Reverted that immediately for your own good.');
+        }
+      });
+
+      // Interactive custom prompt easter egg
+      var wittyReplies = [
+        'Nice try - I\'m a static HTML file pretending to be a $200/month agent. (Pretty convincing though, right?)',
+        'I could do that, or you could just connect with Stephen on LinkedIn. He\'s way better at shipping than I am.',
+        'Running `npm install`... estimated time remaining: 47 minutes. Let\'s stick with what we have.',
+        'Done! (I moved a border by 0.5px. Trust me, it feels way snappier now.)'
+      ];
+      var replyIdx = 0;
+
+      chatInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.requestSubmit();
+        }
+      });
+
+      chatForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var val = chatInput.value.trim();
+        if (!val) return;
+        if (!isFinished) finishImmediately();
+        chatInput.value = '';
+        addUserMessage(val);
+
+        if (/replay|again|restart/i.test(val)) {
+          runBuildScript();
+          return;
+        }
+        if (/slop|purple|ai/i.test(val)) {
+          stageEditorial.classList.add('hidden');
+          setCanvasMode('mode-slop');
+          stageSlop.classList.remove('hidden');
+          canvasScroll.scrollTop = 0;
+          await sleep(2000);
+          stageSlop.classList.add('hidden');
+          setCanvasMode('mode-editorial');
+          stageEditorial.classList.remove('hidden');
+          addAgentMessage('Flashback over. Back to actual taste.');
+          return;
+        }
+
+        await sleep(450);
+        addAgentMessage(wittyReplies[replyIdx % wittyReplies.length]);
+        replyIdx++;
+      });
+
+      // DevTools console easter egg (high-contrast in both light & dark DevTools)
+      console.log(
+        '%c stephenlast.com %c You opened DevTools. Respect.',
+        'background:#e07a5f;color:#111110;font-weight:700;padding:3px 7px;border-radius:3px;font-family:monospace;',
+        'font-weight:700;padding:3px 6px;font-family:monospace;'
+      );
+      console.log(
+        '%cLooking for errors? Relax - the agent wrote 1,437 unit tests, so nothing can fail.\n' +
+        '25+ years on the web, currently Senior Software Engineer at Shopify.\n' +
+        'Say hi → https://www.linkedin.com/in/stephenlast/',
+        'font-family:monospace;line-height:1.6;'
+      );
+
+      runBuildScript();
+    })();
+  </script>
 
 </body>
 </html>
