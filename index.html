@@ -123,12 +123,12 @@
     }
   </style>
 </head>
-<body class="h-screen overflow-hidden bg-[#111110] text-[#ebeae6] font-sans antialiased selection:bg-[#e07a5f]/25 selection:text-[#f4a28c]">
+<body class="h-dvh overflow-hidden bg-[#111110] text-[#ebeae6] font-sans antialiased selection:bg-[#e07a5f]/25 selection:text-[#f4a28c]">
 
   <div class="h-full w-full flex flex-col lg:flex-row overflow-hidden">
 
     <!-- LEFT: LIVE WEBSITE CANVAS (no browser chrome) -->
-    <div id="canvas-scroll" class="relative flex-1 min-w-0 h-full overflow-y-auto bg-[#111110] transition-colors duration-700">
+    <div id="canvas-scroll" class="relative flex-1 min-w-0 min-h-0 h-full overflow-y-auto bg-[#111110] transition-colors duration-700">
 
       <!-- Transition sweep overlay -->
       <div id="sweep-overlay" class="pointer-events-none fixed inset-0 z-40 hidden overflow-hidden">
@@ -373,7 +373,7 @@
     <!-- RIGHT: ALWAYS-VISIBLE AI AGENT CHAT SIDE PANEL -->
     <aside
       id="chat-panel"
-      class="shrink-0 w-full lg:w-[390px] xl:w-[420px] h-[42vh] lg:h-full bg-[#0b0b0c] text-zinc-200 border-t lg:border-t-0 lg:border-l border-[#22211f] flex flex-col"
+      class="shrink-0 w-full lg:w-[390px] xl:w-[420px] h-[46dvh] lg:h-full min-h-0 bg-[#0b0b0c] text-zinc-200 border-t lg:border-t-0 lg:border-l border-[#22211f] flex flex-col"
       aria-label="AI Website Builder Chat"
     >
       <!-- Chat Header -->
@@ -418,8 +418,8 @@
       </div>
 
       <!-- Prompt Input Bar -->
-      <form id="chat-form" class="shrink-0 p-3.5 border-t border-[#1e1d1b] bg-[#0e0e10]">
-        <div class="rounded-xl border border-zinc-800/90 bg-[#09090a] px-3.5 py-3 focus-within:border-zinc-600 transition-colors flex flex-col gap-2.5">
+      <form id="chat-form" class="shrink-0 p-2.5 lg:p-3.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-[#1e1d1b] bg-[#0e0e10]">
+        <div class="rounded-xl border border-zinc-800/90 bg-[#09090a] px-3 py-2 lg:px-3.5 lg:py-3 focus-within:border-zinc-600 transition-colors flex flex-col gap-2">
           <div class="flex items-start gap-2.5">
             <span class="font-mono text-sm text-[#e07a5f] select-none leading-relaxed">&rsaquo;</span>
             <textarea
@@ -427,11 +427,12 @@
               rows="2"
               autocomplete="off"
               placeholder="Ask the agent anything..."
-              class="flex-1 bg-transparent text-[13px] leading-relaxed text-zinc-200 placeholder:text-zinc-500 focus:outline-none font-mono resize-none"
+              class="flex-1 bg-transparent text-[16px] lg:text-[13px] leading-relaxed text-zinc-200 placeholder:text-zinc-500 focus:outline-none font-mono resize-none"
             ></textarea>
           </div>
           <div class="flex items-center justify-between">
-            <span class="font-mono text-[10px] text-zinc-600">Enter to send</span>
+            <span class="hidden sm:inline font-mono text-[10px] text-zinc-600">Enter to send</span>
+            <span class="sm:hidden"></span>
             <button
               type="submit"
               class="font-mono text-xs px-3 py-1 rounded-md bg-zinc-800 text-zinc-200 hover:bg-zinc-700 hover:text-white transition-colors cursor-pointer"
